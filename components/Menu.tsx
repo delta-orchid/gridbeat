@@ -193,7 +193,7 @@ export function Menu() {
         <div className="relative">
           <button
             onClick={() => toggleDropdown("tools")}
-            className="px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-800 hover:text-white rounded-md transition-colors duration-200 flex items-center gap-2"
+            className="px-4 py-2 text-zinc-300 hover:bg-zinc-800 hover:text-white rounded-md transition-colors duration-200 flex items-center gap-2"
           >
             <span>Tools</span>
             <svg
