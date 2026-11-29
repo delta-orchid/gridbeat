@@ -200,6 +200,55 @@ export default function Home() {
             </ContentCard>
 
             <ContentCard
+              title="Explore Pento Beat"
+              emoji="🖐️"
+              headingLevel="h2"
+            >
+              <p className="text-base sm:text-lg mb-3 sm:mb-4 font-sans">
+                Train your rhythmic pocket and internalize pentatonic scales through real-time computer vision with{" "}
+                <strong>Pento Beat</strong>. Hold up 1 to 5 fingers in front of your webcam to conduct quantized piano riffs over a dynamic 4-on-the-floor beat without touching an instrument.
+              </p>
+              <ul className="list-disc list-inside text-base sm:text-lg space-y-1 sm:space-y-2 font-sans mb-4">
+                <li>
+                  Multimodal hand tracking powered by MediaPipe computer vision running 100% in-browser.
+                </li>
+                <li>
+                  Zero-sample procedural Tone.js synthesizer with Major, Minor, and Egyptian Pentatonic voicings.
+                </li>
+                <li>
+                  Gamified timing evaluator with millisecond accuracy scoring, streak counters, and adaptive BPM thresholds.
+                </li>
+                <li>
+                  Dual input support with seamless keyboard fallback (keys 1–5) for silent or camera-free practice.
+                </li>
+              </ul>
+              <div className="flex flex-wrap gap-4 pt-2 font-sans">
+                <Link
+                  href="/pento-beat"
+                  className="text-blue-700 dark:text-blue-400 underline font-semibold text-base sm:text-lg"
+                >
+                  Learn More →
+                </Link>
+                <a
+                  href="https://pentobeat.gridbeat.wiki/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-700 dark:text-blue-400 underline font-semibold text-base sm:text-lg"
+                >
+                  Open Live App ↗
+                </a>
+                <a
+                  href="https://github.com/delta-orchid/pento-beat"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-700 dark:text-blue-400 underline font-semibold text-base sm:text-lg"
+                >
+                  pento-beat GitHub ↗
+                </a>
+              </div>
+            </ContentCard>
+
+            <ContentCard
               title="AI & Music MCPs"
               emoji="🤖"
               headingLevel="h2"
