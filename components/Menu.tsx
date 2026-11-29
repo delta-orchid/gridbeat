@@ -32,10 +32,12 @@ const CONSTANTS = {
     { href: "/chords", label: "Chords" },
     { href: "/scales", label: "Scales" },
     { href: "/favorites", label: "Favorites" },
+    { href: "/about", label: "About" },
+  ],
+  TOOL_LINKS: [
     { href: "/time-circle", label: "Time Circle" },
     { href: "/pento-beat", label: "Pento Beat" },
     { href: "/mcps", label: "MCPs" },
-    { href: "/about", label: "About" },
   ],
 } as const;
 
@@ -167,9 +169,73 @@ export function Menu() {
   };
 
   const renderNavigation = (currentPath: string) => {
+    const primaryNav = CONSTANTS.NAV_LINKS.slice(0, 4);
+    const secondaryNav = CONSTANTS.NAV_LINKS.slice(4);
+
     return (
-      <nav className="flex space-x-4">
-        {CONSTANTS.NAV_LINKS.map(({ href, label }) => (
+      <nav className="flex items-center space-x-4">
+        {primaryNav.map(({ href, label }) => (
+          <Link
+            key={href}
+            href={href}
+            className={`px-4 py-2 rounded-md transition-colors duration-200
+              ${
+                currentPath === href
+                  ? "bg-zinc-800 text-white"
+                  : "text-zinc-300 hover:bg-zinc-800 hover:text-white"
+              }`}
+          >
+            {label}
+          </Link>
+        ))}
+
+        {/* Tools Dropdown */}
+        <div className="relative">
+          <button
+            onClick={() => toggleDropdown("tools")}
+            className="px-4 py-2 text-sm text-zinc-300 hover:bg-zinc-800 hover:text-white rounded-md transition-colors duration-200 flex items-center gap-2"
+          >
+            <span>Tools</span>
+            <svg
+              className={`w-4 h-4 transition-transform duration-200 ${
+                openDropdown === "tools" ? "rotate-180" : ""
+              }`}
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M19 9l-7 7-7-7"
+              />
+            </svg>
+          </button>
+          {openDropdown === "tools" && (
+            <div className="absolute left-0 mt-2 py-2 w-48 bg-zinc-800 rounded-md shadow-lg border-2 border-zinc-900 z-50">
+              {CONSTANTS.TOOL_LINKS.map(({ href, label }) => {
+                const isSelected = currentPath === href;
+                return (
+                  <Link
+                    key={href}
+                    href={href}
+                    onClick={() => setOpenDropdown(null)}
+                    className={`block w-full text-left px-4 py-2 text-sm font-sans ${
+                      isSelected
+                        ? "bg-zinc-700 text-white"
+                        : "text-zinc-300 hover:bg-zinc-700 hover:text-white"
+                    } transition-colors duration-200`}
+                  >
+                    {label}
+                  </Link>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        {secondaryNav.map(({ href, label }) => (
           <Link
             key={href}
             href={href}
@@ -188,7 +254,7 @@ export function Menu() {
   };
 
   const renderDropdowns = () => (
-    <div ref={menuRef} className="flex gap-2">
+    <div className="flex gap-2">
       {/* Guitar Frets Dropdown - Only show if guitar is visible */}
       {preferences.visibleInstruments.includes("guitar") && (
         <div className="relative">
@@ -424,7 +490,7 @@ export function Menu() {
   return (
     <>
       <MobileNotice />
-      <div className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between p-2 bg-zinc-900 text-zinc-100 font-mono">
+      <div ref={menuRef} className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between p-2 bg-zinc-900 text-zinc-100 font-mono">
         <div className="flex items-center gap-0">
           <Link href="/" className="flex items-center">
             <Image
