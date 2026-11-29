@@ -35,7 +35,7 @@ export default function AboutPage() {
                 .
               </p>
               <p className="text-base sm:text-lg mb-3 sm:mb-4 font-sans">
-                As a lifelong builder, Leonid created <strong>GridBeat</strong> and <strong>Time Circle</strong> to solve a fundamental problem in music education: bridge the gap between abstract music theory and intuitive, hands-on musical expression. By translating complex chord formulas, scale modes, and harmonic voicings into real-time interactive finger patterns across isomorphic grid controllers (Novation Launchpad, Ableton Push), piano keyboards, and acoustic fretboards (guitar and ukulele), GridBeat turns theory into immediate muscle memory.
+                As a lifelong builder, Leonid created <strong>GridBeat</strong>, <strong>Time Circle</strong>, and <strong>Pento Beat</strong> to solve a fundamental problem in music education: bridge the gap between abstract music theory and intuitive, hands-on musical expression. By translating complex chord formulas, scale modes, and harmonic voicings into real-time interactive finger patterns across isomorphic grid controllers (Novation Launchpad, Ableton Push), piano keyboards, acoustic fretboards (guitar and ukulele), and computer vision hand tracking, these tools turn theory into immediate muscle memory.
               </p>
               <p className="text-base sm:text-lg mb-6 font-sans">
                 Leonid also engineered the official GridBeat and Time Circle Model Context Protocol (MCP) servers, empowering AI coding assistants with deterministic chord calculations, vector PDF sheet generation, and DAW-ready MIDI exports.
@@ -70,6 +70,27 @@ export default function AboutPage() {
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-medium text-sm sm:text-base transition-colors duration-200"
                 >
                   <span>delta-orchid on GitHub</span>
+                  <svg
+                    className="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                    />
+                  </svg>
+                </a>
+                <a
+                  href="https://pentobeat.gridbeat.wiki/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-medium text-sm sm:text-base transition-colors duration-200"
+                >
+                  <span>Pento Beat Live</span>
                   <svg
                     className="w-4 h-4"
                     fill="none"
