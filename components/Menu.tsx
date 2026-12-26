@@ -221,6 +221,7 @@ export function Menu() {
       <Link
         key={href}
         href={href}
+        onClick={() => setOpenDropdown(null)}
         className={`relative px-3.5 py-1.5 text-sm font-sans rounded-lg transition-colors duration-150 ${
           isActive ? "text-white font-medium" : "text-slate-400 hover:text-white"
         }`}
@@ -608,6 +609,7 @@ export function Menu() {
         <div className="flex items-center gap-3">
           <Link
             href="/"
+            onClick={() => setOpenDropdown(null)}
             className="flex items-center gap-2.5 group pr-2"
             aria-label="GridBeat Home"
           >
