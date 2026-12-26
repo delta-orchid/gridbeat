@@ -61,7 +61,7 @@ export default function Home() {
               <span>Explore Basics</span>
             </Link>
             <Link
-              href="/mcps"
+              href="/ai"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-transparent hover:bg-white/[0.05] border border-white/[0.08] text-slate-300 hover:text-white text-sm font-medium transition-colors"
             >
               <span>Learn with AI</span>
@@ -237,7 +237,7 @@ export default function Home() {
               </ul>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-4 border-t border-white/[0.06] text-sm font-medium">
                 <Link
-                  href="/mcps"
+                  href="/ai"
                   className="inline-flex items-center gap-1 whitespace-nowrap text-cyan-400 hover:text-cyan-300 transition-colors"
                 >
                   Explore AI Tools <ArrowRightIcon className="w-3.5 h-3.5" />

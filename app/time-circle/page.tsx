@@ -239,7 +239,7 @@ export default function TimeCirclePage() {
               </li>
               <li>
                 <Link
-                  href="/mcps"
+                  href="/ai"
                   className="text-cyan-400 hover:text-cyan-300 underline decoration-cyan-400/30 underline-offset-4 transition-colors font-semibold"
                 >
                   AI &amp; MCP Integration:
@@ -315,7 +315,7 @@ export default function TimeCirclePage() {
               </a>
 
               <Link
-                href="/mcps"
+                href="/ai"
                 className="group flex items-center justify-between gap-4 py-4 transition-colors hover:text-white"
               >
                 <div className="flex items-center gap-4 min-w-0">
