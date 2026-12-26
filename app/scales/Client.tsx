@@ -15,7 +15,7 @@ const ScaleList: React.FC<{
   onSelectScale: (scaleName: string) => void;
 }> = ({ scales, selectedScale, onSelectScale }) => {
   return (
-    <div className="flex space-x-2 mb-2">
+    <div className="flex items-center gap-1.5 min-w-fit">
       {scales.map((scale) => (
         <ChordButton
           key={scale.name}
@@ -34,7 +34,7 @@ const RootNoteList: React.FC<{
   onSelectNote: (noteName: string) => void;
 }> = ({ notes, selectedNote, onSelectNote }) => {
   return (
-    <div className="flex space-x-2">
+    <div className="flex items-center gap-1.5 min-w-fit">
       {notes.map((note) => (
         <ChordButton
           key={note.name}
@@ -132,17 +132,19 @@ export default function ScalesClient() {
 
   return (
     <>
-      <div className="fixed top-[72px] left-0 right-0 bg-zinc-800 border-b border-zinc-800 z-40">
-        <div className="p-3 font-mono">
-          <ScaleList
-            scales={SCALES}
-            selectedScale={selectedScale.name}
-            onSelectScale={(scaleName) => {
-              const newScale = SCALES.find((s) => s.name === scaleName);
-              if (newScale) setSelectedScale(newScale);
-            }}
-          />
-          <div className="mt-2">
+      <div className="fixed top-16 left-0 right-0 bg-[#090d14]/85 backdrop-blur-xl border-b border-white/[0.08] z-40">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 py-3 flex flex-col gap-2">
+          <div className="overflow-x-auto pb-0.5">
+            <ScaleList
+              scales={SCALES}
+              selectedScale={selectedScale.name}
+              onSelectScale={(scaleName) => {
+                const newScale = SCALES.find((s) => s.name === scaleName);
+                if (newScale) setSelectedScale(newScale);
+              }}
+            />
+          </div>
+          <div className="overflow-x-auto pb-0.5">
             <RootNoteList
               notes={NOTES}
               selectedNote={selectedRoot.name}
@@ -155,15 +157,22 @@ export default function ScalesClient() {
         </div>
       </div>
 
-      <div className="mt-36 p-4">
-        <div className="mb-10">
-          <h2 className="text-2xl">
-            {selectedRoot.name} {selectedScale.name}
-          </h2>
-          <p className="">{selectedScale.description}</p>
+      <div className="pt-28 pb-16 mx-auto max-w-[1440px] px-4 sm:px-6">
+        <div className="mb-8 flex flex-col gap-2">
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+              {selectedRoot.name} {selectedScale.name}
+            </h1>
+            <span className="font-mono text-xs bg-white/[0.06] border border-white/[0.1] px-2.5 py-1 rounded-full text-cyan-300">
+              {selectedScale.pattern.join(" - ")}
+            </span>
+          </div>
+          <p className="text-sm sm:text-base text-slate-400 max-w-2xl">
+            {selectedScale.description}
+          </p>
         </div>
 
-        <div className="space-y-4">
+        <div>
           {generateScaleChords().map((chord, index) => {
             const chordNotes = getChordNotes(
               parseInt(chord.rootNote.alias),
@@ -171,31 +180,28 @@ export default function ScalesClient() {
             );
 
             return (
-              <div key={index} className="flex items-center gap-4">
-                <div className="flex-1">
-                  <ChordView
-                    note={chord.rootNote}
-                    chord={chord.chord}
-                    chordNotes={chordNotes}
-                    onPlay={handlePlayChord}
-                    onToggleFavorite={() =>
-                      toggleFavorite(chord.rootNote, chord.chord)
-                    }
-                    isFavorite={isFavoriteChord(
-                      preferences.favoriteChords,
-                      chord.rootNote,
-                      chord.chord,
-                    )}
-                    isLoading={isLoading}
-                    scale={selectedScale}
-                    scaleRootNote={parseInt(selectedRoot.alias)}
-                  />
-                </div>
-              </div>
+              <ChordView
+                key={index}
+                note={chord.rootNote}
+                chord={chord.chord}
+                chordNotes={chordNotes}
+                onPlay={handlePlayChord}
+                onToggleFavorite={() =>
+                  toggleFavorite(chord.rootNote, chord.chord)
+                }
+                isFavorite={isFavoriteChord(
+                  preferences.favoriteChords,
+                  chord.rootNote,
+                  chord.chord,
+                )}
+                isLoading={isLoading}
+                scale={selectedScale}
+                scaleRootNote={parseInt(selectedRoot.alias)}
+              />
             );
           })}
         </div>
       </div>
     </>
   );
-} 
+}

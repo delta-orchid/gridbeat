@@ -12,10 +12,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="mt-20">
-      <div className="mx-auto p-4">
-        <div className="flex justify-center">
-          <div className="w-full lg:w-7/12">
+    <div className="mx-auto max-w-4xl px-6 py-12">
             {/* Card 1: About Leonid Medovyy */}
             <ContentCard
               title="About Leonid Medovyy"
@@ -28,7 +25,7 @@ export default function AboutPage() {
                   href="https://www.macron1.io/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-700 dark:text-blue-400 underline font-medium"
+                  className="text-cyan-400 hover:text-cyan-300 underline decoration-cyan-400/30 underline-offset-4 transition-colors font-medium"
                 >
                   macron1.io
                 </a>
@@ -46,7 +43,7 @@ export default function AboutPage() {
                   href="https://www.macron1.io/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm sm:text-base transition-colors duration-200 shadow"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium text-sm sm:text-base transition-all duration-150 shadow-[0_0_24px_-6px_rgba(0,132,255,0.7)]"
                 >
                   <span>Visit macron1.io</span>
                   <svg
@@ -67,7 +64,7 @@ export default function AboutPage() {
                   href="https://github.com/delta-orchid"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-medium text-sm sm:text-base transition-colors duration-200"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-slate-200 hover:text-white font-medium text-sm sm:text-base transition-colors duration-150"
                 >
                   <span>delta-orchid on GitHub</span>
                   <svg
@@ -88,7 +85,7 @@ export default function AboutPage() {
                   href="https://pentobeat.gridbeat.wiki/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-medium text-sm sm:text-base transition-colors duration-200"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-slate-200 hover:text-white font-medium text-sm sm:text-base transition-colors duration-150"
                 >
                   <span>Pento Beat Live</span>
                   <svg
@@ -120,7 +117,7 @@ export default function AboutPage() {
                   href="https://ninjainbrazil.com/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-700 dark:text-blue-400 underline font-medium"
+                  className="text-cyan-400 hover:text-cyan-300 underline decoration-cyan-400/30 underline-offset-4 transition-colors font-medium"
                 >
                   ninjainbrazil.com
                 </a>
@@ -146,7 +143,7 @@ export default function AboutPage() {
                   href="https://ninjainbrazil.com/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm sm:text-base transition-colors duration-200 shadow"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium text-sm sm:text-base transition-all duration-150 shadow-[0_0_24px_-6px_rgba(0,132,255,0.7)]"
                 >
                   <span>Explore Ninja in Brazil</span>
                   <svg
@@ -178,7 +175,7 @@ export default function AboutPage() {
                   href="https://www.amazon.com/dp/B0HNF1T788"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-700 dark:text-blue-400 underline font-semibold"
+                  className="text-cyan-400 hover:text-cyan-300 underline decoration-cyan-400/30 underline-offset-4 transition-colors font-semibold"
                 >
                   Modern Applications of Ninjutsu
                 </a>
@@ -207,7 +204,7 @@ export default function AboutPage() {
                   href="https://www.amazon.com/dp/B0HNF1T788"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm sm:text-base transition-colors duration-200 shadow"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium text-sm sm:text-base transition-all duration-150 shadow-[0_0_24px_-6px_rgba(0,132,255,0.7)]"
                 >
                   <span>Get the Book on Amazon</span>
                   <svg
@@ -243,7 +240,7 @@ export default function AboutPage() {
                     href="https://soundcloud.com/leonid-medovyy"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-700 dark:text-blue-400 underline font-medium"
+                    className="text-cyan-400 hover:text-cyan-300 underline decoration-cyan-400/30 underline-offset-4 transition-colors font-medium"
                   >
                     soundcloud.com/leonid-medovyy
                   </a>
@@ -255,7 +252,7 @@ export default function AboutPage() {
                     href="https://www.mixcloud.com/itsleonid/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-700 dark:text-blue-400 underline font-medium"
+                    className="text-cyan-400 hover:text-cyan-300 underline decoration-cyan-400/30 underline-offset-4 transition-colors font-medium"
                   >
                     mixcloud.com/itsleonid
                   </a>
@@ -268,7 +265,7 @@ export default function AboutPage() {
                   href="https://soundcloud.com/leonid-medovyy"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm sm:text-base transition-colors duration-200 shadow"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium text-sm sm:text-base transition-all duration-150 shadow-[0_0_24px_-6px_rgba(0,132,255,0.7)]"
                 >
                   <span>SoundCloud Profile</span>
                   <svg
@@ -289,7 +286,7 @@ export default function AboutPage() {
                   href="https://www.mixcloud.com/itsleonid/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-medium text-sm sm:text-base transition-colors duration-200"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-slate-200 hover:text-white font-medium text-sm sm:text-base transition-colors duration-150"
                 >
                   <span>Mixcloud Profile</span>
                   <svg
@@ -308,9 +305,6 @@ export default function AboutPage() {
                 </a>
               </div>
             </ContentCard>
-          </div>
-        </div>
-      </div>
     </div>
   );
 }

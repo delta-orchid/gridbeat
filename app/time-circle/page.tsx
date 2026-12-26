@@ -13,10 +13,7 @@ export const metadata: Metadata = {
 
 export default function TimeCirclePage() {
   return (
-    <div className="mt-20">
-      <div className="mx-auto p-4">
-        <div className="flex justify-center">
-          <div className="w-full lg:w-7/12">
+    <div className="mx-auto max-w-4xl px-6 py-12">
             {/* Card 1: What is Time Circle */}
             <ContentCard
               title="Time Circle"
@@ -34,7 +31,7 @@ export default function TimeCirclePage() {
                   <strong>Interactive Clockwork Wheel:</strong> Radial visualization of 4, 8, 12, or 16 bars with Roman numeral harmonic color-coding and real-time rotating playhead.
                 </li>
                 <li>
-                  <strong>Zero-Dependency Procedural Audio:</strong> Algorithmically generates an in-memory General MIDI SoundFont bank (<code className="text-sm bg-zinc-200 dark:bg-zinc-800 px-1 py-0.5 rounded">.sf2</code>) for instant, low-latency audio without external sample downloads.
+                  <strong>Zero-Dependency Procedural Audio:</strong> Algorithmically generates an in-memory General MIDI SoundFont bank (<code className="text-sm bg-white/[0.06] border border-white/[0.08] text-cyan-200 px-1 py-0.5 rounded">.sf2</code>) for instant, low-latency audio without external sample downloads.
                 </li>
                 <li>
                   <strong>Dynamic Arranger Engine:</strong> Authentic walking bass lines, Chicago shuffles, funk backbeats, neo-soul pocket comping, and automated turnaround fills.
@@ -45,7 +42,7 @@ export default function TimeCirclePage() {
                 <li>
                   <Link
                     href="/mcps"
-                    className="text-blue-700 dark:text-blue-400 underline font-semibold"
+                    className="text-cyan-400 hover:text-cyan-300 underline decoration-cyan-400/30 underline-offset-4 transition-colors font-semibold"
                   >
                     AI &amp; MCP Integration:
                   </Link>{" "}
@@ -58,7 +55,7 @@ export default function TimeCirclePage() {
                   href="https://time-circle.gridbeat.wiki/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm sm:text-base transition-colors duration-200 shadow"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium text-sm sm:text-base transition-all duration-150 shadow-[0_0_24px_-6px_rgba(0,132,255,0.7)]"
                 >
                   <span>Launch Time Circle Live</span>
                   <svg
@@ -79,7 +76,7 @@ export default function TimeCirclePage() {
                   href="https://github.com/delta-orchid/time-circle"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-medium text-sm sm:text-base transition-colors duration-200"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-slate-200 hover:text-white font-medium text-sm sm:text-base transition-colors duration-150"
                 >
                   <span>Time Circle GitHub</span>
                   <svg
@@ -98,7 +95,7 @@ export default function TimeCirclePage() {
                 </a>
                 <Link
                   href="/mcps"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-medium text-sm sm:text-base transition-colors duration-200"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-slate-200 hover:text-white font-medium text-sm sm:text-base transition-colors duration-150"
                 >
                   <span>Explore Music MCPs →</span>
                 </Link>
@@ -116,7 +113,7 @@ export default function TimeCirclePage() {
               </p>
               <ol className="list-decimal list-inside text-base sm:text-lg space-y-3 font-sans mb-4">
                 <li>
-                  <strong>Select a Form Preset &amp; Key:</strong> Choose from 17 curated harmonic templates across Blues (Standard 12-bar, Bird Blues, Chicago Slow Blues with <code className="text-sm bg-zinc-200 dark:bg-zinc-800 px-1 py-0.5 rounded">#IVdim7</code>), Pop &amp; Rock (Pop Axis, 50s Doo-Wop, Andalusian cadence), or Soul &amp; R&amp;B (Royal Road, Neo-Soul gospel climbs, Motown grooves).
+                  <strong>Select a Form Preset &amp; Key:</strong> Choose from 17 curated harmonic templates across Blues (Standard 12-bar, Bird Blues, Chicago Slow Blues with <code className="text-sm bg-white/[0.06] border border-white/[0.08] text-cyan-200 px-1 py-0.5 rounded">#IVdim7</code>), Pop &amp; Rock (Pop Axis, 50s Doo-Wop, Andalusian cadence), or Soul &amp; R&amp;B (Royal Road, Neo-Soul gospel climbs, Motown grooves).
                 </li>
                 <li>
                   <strong>Edit Bars &amp; Chord Qualities:</strong> Click any measure on the radial wheel to edit chord degrees, switch between 16 chord qualities (triads, 7ths, 9ths, 13ths, 7alt, m7b5), or subdivide measures into 1, 2, or 4 chords.
@@ -141,13 +138,13 @@ export default function TimeCirclePage() {
               </p>
               <ul className="list-disc list-inside text-base sm:text-lg space-y-1 sm:space-y-2 font-sans mb-4">
                 <li>
-                  <strong>Native Desktop GUI:</strong> In addition to the web app, Time Circle compiles to a native 60 FPS desktop application for macOS, Linux, and Windows using <code className="text-sm bg-zinc-200 dark:bg-zinc-800 px-1 py-0.5 rounded font-mono">egui</code> and <code className="text-sm bg-zinc-200 dark:bg-zinc-800 px-1 py-0.5 rounded font-mono">cpal</code> audio.
+                  <strong>Native Desktop GUI:</strong> In addition to the web app, Time Circle compiles to a native 60 FPS desktop application for macOS, Linux, and Windows using <code className="text-sm bg-white/[0.06] border border-white/[0.08] text-cyan-200 px-1 py-0.5 rounded font-mono">egui</code> and <code className="text-sm bg-white/[0.06] border border-white/[0.08] text-cyan-200 px-1 py-0.5 rounded font-mono">cpal</code> audio.
                 </li>
                 <li>
                   <strong>WebAssembly Pipeline:</strong> The exact same Rust engine powers the browser edition without external plugins.
                 </li>
                 <li>
-                  <strong>AI &amp; MCP Integration:</strong> Explore the <Link href="/mcps" className="text-blue-700 dark:text-blue-400 underline font-medium">Time Circle MCP Server</Link> for AI composition and DAW MIDI export.
+                  <strong>AI &amp; MCP Integration:</strong> Explore the <Link href="/mcps" className="text-cyan-400 hover:text-cyan-300 underline decoration-cyan-400/30 underline-offset-4 transition-colors font-medium">Time Circle MCP Server</Link> for AI composition and DAW MIDI export.
                 </li>
               </ul>
               <div className="flex flex-wrap gap-4 pt-2 font-sans">
@@ -155,21 +152,18 @@ export default function TimeCirclePage() {
                   href="https://github.com/delta-orchid/time-circle"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-700 dark:text-blue-400 underline font-semibold text-base sm:text-lg"
+                  className="text-cyan-400 hover:text-cyan-300 underline decoration-cyan-400/30 underline-offset-4 transition-colors font-semibold text-base sm:text-lg"
                 >
                   time-circle Repository ↗
                 </a>
                 <Link
                   href="/mcps"
-                  className="text-blue-700 dark:text-blue-400 underline font-semibold text-base sm:text-lg"
+                  className="text-cyan-400 hover:text-cyan-300 underline decoration-cyan-400/30 underline-offset-4 transition-colors font-semibold text-base sm:text-lg"
                 >
                   Explore Music MCPs →
                 </Link>
               </div>
             </ContentCard>
-          </div>
-        </div>
-      </div>
     </div>
   );
 }

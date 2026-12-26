@@ -5,7 +5,7 @@ import ChordButton from "@/components/ChordBank/ChordButton";
 interface ChordListProps {
   chords: Chord[];
   onSelectChord: (chordName: string) => void;
-  selectedChordName: string | null; // Add this prop
+  selectedChordName: string | null;
 }
 
 const ChordList: React.FC<ChordListProps> = ({
@@ -14,14 +14,14 @@ const ChordList: React.FC<ChordListProps> = ({
   selectedChordName,
 }) => {
   return (
-    <div>
-      <ul className="flex space-x-2">
+    <div className="overflow-x-auto pb-1">
+      <ul className="flex items-center gap-1.5 min-w-fit">
         {chords.map((chord) => (
           <li key={chord.name}>
             <ChordButton
               name={chord.name}
               onClick={() => onSelectChord(chord.name)}
-              isActive={selectedChordName === chord.name} // Pass isActive prop
+              isActive={selectedChordName === chord.name}
             />
           </li>
         ))}

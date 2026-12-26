@@ -8,6 +8,8 @@ import Image from "next/image";
 import { GridBeatLogo } from "@/components/GridBeatLogo";
 import { useClickOutside } from "@/hooks/useClickOutside";
 import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
+import { CheckIcon, ChevronDownIcon } from "@heroicons/react/24/outline";
 
 // Constants
 const CONSTANTS = {
@@ -54,30 +56,43 @@ const DropdownButton = ({
 }) => (
   <button
     onClick={onClick}
-    className="px-4 py-2 text-sm bg-zinc-800 text-zinc-100 rounded-md hover:bg-zinc-700
-              transition-colors duration-200 flex items-center gap-2"
+    className={`px-3 py-1.5 text-xs font-mono rounded-lg border transition-all duration-150 flex items-center gap-1.5 cursor-pointer ${
+      isOpen
+        ? "bg-white/[0.1] border-cyan-400/40 text-white shadow-[0_0_16px_-6px_rgba(0,240,255,0.5)]"
+        : "bg-white/[0.04] border-white/[0.08] text-slate-200 hover:bg-white/[0.08] hover:border-white/[0.16] hover:text-white"
+    }`}
   >
     <span>{label}</span>
-    <svg
-      className={`w-4 h-4 transition-transform duration-200 ${
-        isOpen ? "rotate-180" : ""
+    <ChevronDownIcon
+      className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${
+        isOpen ? "rotate-180 text-cyan-300" : ""
       }`}
-      fill="none"
-      stroke="currentColor"
-      viewBox="0 0 24 24"
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth={2}
-        d="M19 9l-7 7-7-7"
-      />
-    </svg>
+    />
   </button>
 );
 
 const DropdownContainer = ({ children }: { children: React.ReactNode }) => (
-  <div className="absolute right-0 mt-2 py-2 w-48 bg-zinc-800 rounded-md shadow-lg border-2 border-zinc-900">
+  <motion.div
+    initial={{ opacity: 0, y: 6, scale: 0.98 }}
+    animate={{ opacity: 1, y: 0, scale: 1 }}
+    exit={{ opacity: 0, y: 4, scale: 0.98 }}
+    transition={{ duration: 0.14, ease: "easeOut" }}
+    className="absolute right-0 mt-2 py-1.5 w-52 bg-[#131a24]/95 backdrop-blur-xl rounded-xl shadow-2xl shadow-black/60 border border-white/[0.1] overflow-hidden z-50"
+  >
+    {children}
+  </motion.div>
+);
+
+const DropdownSectionHeader = ({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) => (
+  <div
+    className={`px-3.5 py-1.5 text-[10px] uppercase tracking-widest text-slate-400 font-mono font-semibold border-b border-white/[0.06] mb-1 ${className}`}
+  >
     {children}
   </div>
 );
@@ -93,13 +108,13 @@ const DropdownOption = ({
 }) => (
   <button
     onClick={onClick}
-    className={`w-full text-left px-4 py-2 text-sm font-sans ${
+    className={`w-full text-left px-3.5 py-1.5 text-sm font-sans flex items-center justify-between transition-colors duration-150 cursor-pointer ${
       isSelected
-        ? "bg-zinc-700 text-white"
-        : "text-zinc-300 hover:bg-zinc-700 hover:text-white"
-    } transition-colors duration-200`}
+        ? "bg-cyan-500/15 text-cyan-200 font-medium"
+        : "text-slate-300 hover:bg-white/[0.06] hover:text-white"
+    }`}
   >
-    {children}
+    <span className="flex items-center gap-2.5 w-full">{children}</span>
   </button>
 );
 
@@ -117,22 +132,28 @@ const getInstrumentLabel = (instrument: Instrument): string =>
   })[instrument];
 
 const MobileNotice = () => (
-  <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-900 p-4 text-center md:hidden">
-    <div className="max-w-sm">
+  <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#07090d] gb-grid-bg p-6 text-center md:hidden overflow-hidden">
+    <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-64 w-64 rounded-full bg-cyan-500/15 blur-3xl" />
+    <div className="pointer-events-none absolute -bottom-24 right-0 h-64 w-64 rounded-full bg-violet-600/15 blur-3xl" />
+    <div className="relative max-w-sm rounded-2xl border border-white/[0.1] bg-[#0d1118]/90 backdrop-blur-xl p-8 shadow-2xl shadow-black/60">
       <Image
         src="/logo.png"
         alt="GridBeat Logo"
         width={64}
         height={64}
         priority
-        className="h-14 w-auto mx-auto mb-4"
+        className="h-14 w-auto mx-auto mb-5"
       />
-      <h2 className="text-xl font-bold font-mono text-white mb-2">
-        Desktop & Tablet Only
+      <div className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/25 bg-cyan-500/10 px-3 py-1 text-[11px] font-mono uppercase tracking-wider text-cyan-300 mb-3">
+        Viewport Notice
+      </div>
+      <h2 className="text-xl font-semibold font-sans text-white mb-2">
+        Desktop &amp; Tablet Only
       </h2>
-      <p className="text-zinc-300 font-sans">
-        GridBeat is optimized for tablets and computers. Please visit us on a
-        larger screen for the best experience.
+      <p className="text-sm text-slate-400 font-sans leading-relaxed">
+        GridBeat is optimized for tablets and computers so interactive pads,
+        keyboards, and fretboards have room to breathe. Please visit on a larger
+        screen for the best experience.
       </p>
     </div>
   </div>
@@ -150,23 +171,9 @@ export function Menu() {
   });
 
   const toggleDropdown = (dropdown: string) => {
-    // Special handling for settings dropdown
     if (dropdown === "settings") {
-      // If settings is open and user clicks it again, close it
-      if (openDropdown === "settings") {
-        setOpenDropdown(null);
-      }
-      // If another dropdown is open, close it and open settings
-      else if (openDropdown !== null) {
-        setOpenDropdown("settings");
-      }
-      // If no dropdown is open, open settings
-      else {
-        setOpenDropdown("settings");
-      }
-    }
-    // For all other dropdowns
-    else {
+      setOpenDropdown(openDropdown === "settings" ? null : "settings");
+    } else {
       setOpenDropdown(openDropdown === dropdown ? null : dropdown);
     }
   };
@@ -176,7 +183,6 @@ export function Menu() {
     value: (typeof preferences)[T],
   ) => {
     updatePreferences({ ...preferences, [key]: value });
-    // Don't close the dropdown if we're updating instruments
     if (key !== "visibleInstruments") {
       setOpenDropdown(null);
     }
@@ -188,302 +194,327 @@ export function Menu() {
       ? currentInstruments.filter((i) => i !== instrument)
       : [...currentInstruments, instrument];
     updatePreference("visibleInstruments", newInstruments);
-    // Don't close the dropdown after toggling an instrument
+  };
+
+  const renderNavLink = (href: string, label: string, currentPath: string) => {
+    const isActive = currentPath === href;
+    return (
+      <Link
+        key={href}
+        href={href}
+        className={`relative px-3.5 py-1.5 text-sm font-sans rounded-lg transition-colors duration-150 ${
+          isActive ? "text-white font-medium" : "text-slate-400 hover:text-white"
+        }`}
+      >
+        {isActive && (
+          <motion.span
+            layoutId="gb-nav-active-pill"
+            transition={{ type: "spring", stiffness: 420, damping: 32 }}
+            className="absolute inset-0 rounded-lg bg-white/[0.08] border border-white/[0.1]"
+          />
+        )}
+        <span className="relative z-10">{label}</span>
+      </Link>
+    );
   };
 
   const renderNavigation = (currentPath: string) => {
     const primaryNav = CONSTANTS.NAV_LINKS.slice(0, 4);
     const secondaryNav = CONSTANTS.NAV_LINKS.slice(4);
+    const isToolActive = CONSTANTS.TOOL_LINKS.some(
+      (t) => t.href === currentPath,
+    );
 
     return (
-      <nav className="flex items-center space-x-4">
-        {primaryNav.map(({ href, label }) => (
-          <Link
-            key={href}
-            href={href}
-            className={`px-4 py-2 rounded-md transition-colors duration-200
-              ${
-                currentPath === href
-                  ? "bg-zinc-800 text-white"
-                  : "text-zinc-300 hover:bg-zinc-800 hover:text-white"
-              }`}
-          >
-            {label}
-          </Link>
-        ))}
+      <nav className="flex items-center gap-1">
+        {primaryNav.map(({ href, label }) =>
+          renderNavLink(href, label, currentPath),
+        )}
 
         {/* Tools Dropdown */}
         <div className="relative">
           <button
             onClick={() => toggleDropdown("tools")}
-            className="px-4 py-2 text-zinc-300 hover:bg-zinc-800 hover:text-white rounded-md transition-colors duration-200 flex items-center gap-2"
+            className={`relative px-3.5 py-1.5 text-sm font-sans rounded-lg transition-colors duration-150 flex items-center gap-1.5 cursor-pointer ${
+              isToolActive || openDropdown === "tools"
+                ? "bg-white/[0.08] border border-white/[0.1] text-white font-medium"
+                : "border border-transparent text-slate-400 hover:text-white hover:bg-white/[0.04]"
+            }`}
           >
             <span>Tools</span>
-            <svg
-              className={`w-4 h-4 transition-transform duration-200 ${
-                openDropdown === "tools" ? "rotate-180" : ""
+            <ChevronDownIcon
+              className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                openDropdown === "tools" ? "rotate-180 text-cyan-300" : ""
               }`}
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M19 9l-7 7-7-7"
-              />
-            </svg>
+            />
           </button>
-          {openDropdown === "tools" && (
-            <div className="absolute left-0 mt-2 py-2 w-48 bg-zinc-800 rounded-md shadow-lg border-2 border-zinc-900 z-50">
-              {CONSTANTS.TOOL_LINKS.map(({ href, label }) => {
-                const isSelected = currentPath === href;
-                return (
-                  <Link
-                    key={href}
-                    href={href}
-                    onClick={() => setOpenDropdown(null)}
-                    className={`block w-full text-left px-4 py-2 text-sm font-sans ${
-                      isSelected
-                        ? "bg-zinc-700 text-white"
-                        : "text-zinc-300 hover:bg-zinc-700 hover:text-white"
-                    } transition-colors duration-200`}
-                  >
-                    {label}
-                  </Link>
-                );
-              })}
-            </div>
-          )}
+          <AnimatePresence>
+            {openDropdown === "tools" && (
+              <motion.div
+                initial={{ opacity: 0, y: 6, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 4, scale: 0.98 }}
+                transition={{ duration: 0.14, ease: "easeOut" }}
+                className="absolute left-0 mt-2 py-1.5 w-48 bg-[#131a24]/95 backdrop-blur-xl rounded-xl shadow-2xl shadow-black/60 border border-white/[0.1] z-50 overflow-hidden"
+              >
+                <DropdownSectionHeader>Ecosystem</DropdownSectionHeader>
+                {CONSTANTS.TOOL_LINKS.map(({ href, label }) => {
+                  const isSelected = currentPath === href;
+                  return (
+                    <Link
+                      key={href}
+                      href={href}
+                      onClick={() => setOpenDropdown(null)}
+                      className={`block w-full text-left px-3.5 py-1.5 text-sm font-sans transition-colors duration-150 ${
+                        isSelected
+                          ? "bg-cyan-500/15 text-cyan-200 font-medium"
+                          : "text-slate-300 hover:bg-white/[0.06] hover:text-white"
+                      }`}
+                    >
+                      {label}
+                    </Link>
+                  );
+                })}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
 
-        {secondaryNav.map(({ href, label }) => (
-          <Link
-            key={href}
-            href={href}
-            className={`px-4 py-2 rounded-md transition-colors duration-200
-              ${
-                currentPath === href
-                  ? "bg-zinc-800 text-white"
-                  : "text-zinc-300 hover:bg-zinc-800 hover:text-white"
-              }`}
-          >
-            {label}
-          </Link>
-        ))}
+        {secondaryNav.map(({ href, label }) =>
+          renderNavLink(href, label, currentPath),
+        )}
       </nav>
     );
   };
 
   const renderDropdowns = () => (
-    <div className="flex gap-2">
-      {/* Guitar Frets Dropdown - Only show if guitar is visible */}
+    <div className="flex items-center gap-2">
+      {/* Guitar Frets Dropdown */}
       {preferences.visibleInstruments.includes("guitar") && (
         <div className="relative">
           <DropdownButton
-            label={"Guitar"}
+            label="Guitar"
             isOpen={openDropdown === "guitarFrets"}
             onClick={() => toggleDropdown("guitarFrets")}
           />
-          {openDropdown === "guitarFrets" && (
-            <DropdownContainer>
-              <div className="px-4 py-2 text-md text-zinc-400 font-mono font-semibold">
-                Frets
-              </div>
-              <div className="border-t border-1 border-zinc-500" />
-              {CONSTANTS.FRETS.map((frets) => (
-                <DropdownOption
-                  key={frets}
-                  isSelected={preferences.guitarFrets === frets}
-                  onClick={() => updatePreference("guitarFrets", frets)}
-                >
-                  {frets} Frets
-                </DropdownOption>
-              ))}
-            </DropdownContainer>
-          )}
+          <AnimatePresence>
+            {openDropdown === "guitarFrets" && (
+              <DropdownContainer>
+                <DropdownSectionHeader>Frets</DropdownSectionHeader>
+                {CONSTANTS.FRETS.map((frets) => (
+                  <DropdownOption
+                    key={frets}
+                    isSelected={preferences.guitarFrets === frets}
+                    onClick={() => updatePreference("guitarFrets", frets)}
+                  >
+                    <span className="flex-1">{frets} Frets</span>
+                    {preferences.guitarFrets === frets && (
+                      <CheckIcon className="w-3.5 h-3.5 text-cyan-300" />
+                    )}
+                  </DropdownOption>
+                ))}
+              </DropdownContainer>
+            )}
+          </AnimatePresence>
         </div>
       )}
 
-      {/* Ukulele Frets Dropdown - Only show if ukulele is visible */}
+      {/* Ukulele Frets Dropdown */}
       {preferences.visibleInstruments.includes("ukulele") && (
         <div className="relative">
           <DropdownButton
-            label={"Ukulele"}
+            label="Ukulele"
             isOpen={openDropdown === "ukuleleFrets"}
             onClick={() => toggleDropdown("ukuleleFrets")}
           />
-          {openDropdown === "ukuleleFrets" && (
-            <DropdownContainer>
-              <div className="px-4 py-2 text-md text-zinc-400 font-mono font-semibold">
-                Frets
-              </div>
-              <div className="border-t border-1 border-zinc-500" />
-              {CONSTANTS.FRETS.map((frets) => (
-                <DropdownOption
-                  key={frets}
-                  isSelected={preferences.ukuleleFrets === frets}
-                  onClick={() => updatePreference("ukuleleFrets", frets)}
-                >
-                  {frets} Frets
-                </DropdownOption>
-              ))}
-            </DropdownContainer>
-          )}
+          <AnimatePresence>
+            {openDropdown === "ukuleleFrets" && (
+              <DropdownContainer>
+                <DropdownSectionHeader>Frets</DropdownSectionHeader>
+                {CONSTANTS.FRETS.map((frets) => (
+                  <DropdownOption
+                    key={frets}
+                    isSelected={preferences.ukuleleFrets === frets}
+                    onClick={() => updatePreference("ukuleleFrets", frets)}
+                  >
+                    <span className="flex-1">{frets} Frets</span>
+                    {preferences.ukuleleFrets === frets && (
+                      <CheckIcon className="w-3.5 h-3.5 text-cyan-300" />
+                    )}
+                  </DropdownOption>
+                ))}
+              </DropdownContainer>
+            )}
+          </AnimatePresence>
         </div>
       )}
 
-      {/* Octaves Dropdown - Only show if piano is visible */}
+      {/* Octaves Dropdown */}
       {preferences.visibleInstruments.includes("piano") && (
         <div className="relative">
           <DropdownButton
-            label={"Piano"}
+            label="Piano"
             isOpen={openDropdown === "octaves"}
             onClick={() => toggleDropdown("octaves")}
           />
-          {openDropdown === "octaves" && (
-            <DropdownContainer>
-              <div className="px-4 py-2 text-md text-zinc-400 font-mono font-semibold">
-                Octaves
-              </div>
-              <div className="border-t border-1 border-zinc-500" />
-              {CONSTANTS.OCTAVES.map((octaves) => (
-                <DropdownOption
-                  key={octaves}
-                  isSelected={preferences.octaves === octaves}
-                  onClick={() => updatePreference("octaves", octaves)}
-                >
-                  {octaves} Octave{octaves > 1 ? "s" : ""}
-                </DropdownOption>
-              ))}
-            </DropdownContainer>
-          )}
+          <AnimatePresence>
+            {openDropdown === "octaves" && (
+              <DropdownContainer>
+                <DropdownSectionHeader>Octaves</DropdownSectionHeader>
+                {CONSTANTS.OCTAVES.map((octaves) => (
+                  <DropdownOption
+                    key={octaves}
+                    isSelected={preferences.octaves === octaves}
+                    onClick={() => updatePreference("octaves", octaves)}
+                  >
+                    <span className="flex-1">
+                      {octaves} Octave{octaves > 1 ? "s" : ""}
+                    </span>
+                    {preferences.octaves === octaves && (
+                      <CheckIcon className="w-3.5 h-3.5 text-cyan-300" />
+                    )}
+                  </DropdownOption>
+                ))}
+              </DropdownContainer>
+            )}
+          </AnimatePresence>
         </div>
       )}
 
-      {/* Launchpad Width Dropdown - Only show if launchpad is visible */}
+      {/* Launchpad Width Dropdown */}
       {preferences.visibleInstruments.includes("launchpad") && (
         <div className="relative">
           <DropdownButton
-            label={"Launchpad"}
+            label="Launchpad"
             isOpen={openDropdown === "gridWidth"}
             onClick={() => toggleDropdown("gridWidth")}
           />
-          {openDropdown === "gridWidth" && (
-            <DropdownContainer>
-              <div className="px-4 py-2 text-md text-zinc-400 font-mono font-semibold">
-                Overlap
-              </div>
-              <div className="border-t border-1 border-zinc-500" />
-              {CONSTANTS.GRID_WIDTH.map((width) => (
-                <DropdownOption
-                  key={width}
-                  isSelected={preferences.gridWidth === width}
-                  onClick={() => updatePreference("gridWidth", width)}
-                >
-                  {getLayoutLabel(width)}
-                </DropdownOption>
-              ))}
-            </DropdownContainer>
-          )}
+          <AnimatePresence>
+            {openDropdown === "gridWidth" && (
+              <DropdownContainer>
+                <DropdownSectionHeader>Overlap</DropdownSectionHeader>
+                {CONSTANTS.GRID_WIDTH.map((width) => (
+                  <DropdownOption
+                    key={width}
+                    isSelected={preferences.gridWidth === width}
+                    onClick={() => updatePreference("gridWidth", width)}
+                  >
+                    <span className="flex-1">{getLayoutLabel(width)}</span>
+                    {preferences.gridWidth === width && (
+                      <CheckIcon className="w-3.5 h-3.5 text-cyan-300" />
+                    )}
+                  </DropdownOption>
+                ))}
+              </DropdownContainer>
+            )}
+          </AnimatePresence>
         </div>
       )}
 
-      {/* Push Layout & Mode Dropdown - Only show if push is visible */}
+      {/* Push Layout & Mode Dropdown */}
       {preferences.visibleInstruments.includes("push") && (
         <div className="relative">
           <DropdownButton
-            label={"Push"}
+            label="Push"
             isOpen={openDropdown === "push"}
             onClick={() => toggleDropdown("push")}
           />
-          {openDropdown === "push" && (
-            <DropdownContainer>
-              <div className="px-4 py-2 text-md text-zinc-400 font-mono font-semibold">
-                Mode
-              </div>
-              <div className="border-t border-1 border-zinc-500" />
-              {CONSTANTS.PUSH_MODES.map(({ value, label }) => (
-                <DropdownOption
-                  key={value}
-                  isSelected={preferences.pushMode === value}
-                  onClick={() =>
-                    updatePreference("pushMode", value as PushMode)
-                  }
-                >
-                  {label}
-                </DropdownOption>
-              ))}
-              <div className="px-4 py-2 text-md text-zinc-400 font-mono font-semibold mt-2">
-                Layout
-              </div>
-              <div className="border-t border-1 border-zinc-500" />
-              {CONSTANTS.PUSH_LAYOUTS.map(({ value, label }) => (
-                <DropdownOption
-                  key={value}
-                  isSelected={preferences.pushLayout === value}
-                  onClick={() =>
-                    updatePreference("pushLayout", value as PushLayout)
-                  }
-                >
-                  {label}
-                </DropdownOption>
-              ))}
-            </DropdownContainer>
-          )}
+          <AnimatePresence>
+            {openDropdown === "push" && (
+              <DropdownContainer>
+                <DropdownSectionHeader>Mode</DropdownSectionHeader>
+                {CONSTANTS.PUSH_MODES.map(({ value, label }) => (
+                  <DropdownOption
+                    key={value}
+                    isSelected={preferences.pushMode === value}
+                    onClick={() =>
+                      updatePreference("pushMode", value as PushMode)
+                    }
+                  >
+                    <span className="flex-1">{label}</span>
+                    {preferences.pushMode === value && (
+                      <CheckIcon className="w-3.5 h-3.5 text-cyan-300" />
+                    )}
+                  </DropdownOption>
+                ))}
+                <DropdownSectionHeader className="mt-2">
+                  Layout
+                </DropdownSectionHeader>
+                {CONSTANTS.PUSH_LAYOUTS.map(({ value, label }) => (
+                  <DropdownOption
+                    key={value}
+                    isSelected={preferences.pushLayout === value}
+                    onClick={() =>
+                      updatePreference("pushLayout", value as PushLayout)
+                    }
+                  >
+                    <span className="flex-1">{label}</span>
+                    {preferences.pushLayout === value && (
+                      <CheckIcon className="w-3.5 h-3.5 text-cyan-300" />
+                    )}
+                  </DropdownOption>
+                ))}
+              </DropdownContainer>
+            )}
+          </AnimatePresence>
         </div>
       )}
 
       {/* Settings Dropdown */}
       <div className="relative">
         <DropdownButton
-          label={`Settings`}
+          label="Settings"
           isOpen={openDropdown === "settings"}
           onClick={() => toggleDropdown("settings")}
         />
-        {openDropdown === "settings" && (
-          <DropdownContainer>
-            <div className="px-4 py-2 text-md text-zinc-400 font-mono font-semibold">
-              Instruments
-            </div>
-            <div className="border-t border-1 border-zinc-500" />
-            {CONSTANTS.INSTRUMENTS.map((instrument) => (
-              <DropdownOption
-                key={instrument}
-                isSelected={preferences.visibleInstruments.includes(instrument)}
-                onClick={() => handleInstrumentToggle(instrument)}
-              >
-                <div className="flex items-center gap-2">
-                  <input
-                    type="checkbox"
-                    checked={preferences.visibleInstruments.includes(
-                      instrument,
-                    )}
-                    onChange={() => {}}
-                    className="h-4 w-4"
-                  />
-                  {getInstrumentLabel(instrument)}
-                </div>
-              </DropdownOption>
-            ))}
-            <div className="px-4 py-2 text-md text-zinc-400 font-mono font-semibold mt-2">
-              Sound Type
-            </div>
-            <div className="border-t border-1 border-zinc-500" />
-            {CONSTANTS.SYNTH_TYPES.map(({ value, label }) => (
-              <DropdownOption
-                key={value}
-                isSelected={preferences.synthType === value}
-                onClick={() =>
-                  updatePreference("synthType", value as SynthType)
-                }
-              >
-                {label}
-              </DropdownOption>
-            ))}
-          </DropdownContainer>
-        )}
+        <AnimatePresence>
+          {openDropdown === "settings" && (
+            <DropdownContainer>
+              <DropdownSectionHeader>Instruments</DropdownSectionHeader>
+              {CONSTANTS.INSTRUMENTS.map((instrument) => {
+                const isSelected =
+                  preferences.visibleInstruments.includes(instrument);
+                return (
+                  <DropdownOption
+                    key={instrument}
+                    isSelected={isSelected}
+                    onClick={() => handleInstrumentToggle(instrument)}
+                  >
+                    <span
+                      className={`h-4 w-4 rounded flex items-center justify-center border transition-colors ${
+                        isSelected
+                          ? "bg-cyan-500/25 border-cyan-400/70 text-cyan-200"
+                          : "border-white/[0.2] bg-white/[0.03]"
+                      }`}
+                    >
+                      {isSelected && <CheckIcon className="w-3 h-3 stroke-[3]" />}
+                    </span>
+                    <span className="flex-1">
+                      {getInstrumentLabel(instrument)}
+                    </span>
+                  </DropdownOption>
+                );
+              })}
+              <DropdownSectionHeader className="mt-2">
+                Sound Type
+              </DropdownSectionHeader>
+              {CONSTANTS.SYNTH_TYPES.map(({ value, label }) => (
+                <DropdownOption
+                  key={value}
+                  isSelected={preferences.synthType === value}
+                  onClick={() =>
+                    updatePreference("synthType", value as SynthType)
+                  }
+                >
+                  <span className="flex-1">{label}</span>
+                  {preferences.synthType === value && (
+                    <CheckIcon className="w-3.5 h-3.5 text-cyan-300" />
+                  )}
+                </DropdownOption>
+              ))}
+            </DropdownContainer>
+          )}
+        </AnimatePresence>
       </div>
     </div>
   );
@@ -491,17 +522,26 @@ export function Menu() {
   return (
     <>
       <MobileNotice />
-      <div ref={menuRef} className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between p-2 bg-zinc-900 text-zinc-100 font-mono">
-        <div className="flex items-center gap-0">
-          <Link href="/" className="flex items-center">
-            <GridBeatLogo className="hidden lg:block h-14 w-14" size={56} />
+      <header
+        ref={menuRef}
+        className="fixed top-0 left-0 right-0 z-50 h-16 px-4 flex items-center justify-between bg-[#07090d]/80 backdrop-blur-xl border-b border-white/[0.08] text-slate-100"
+      >
+        <div className="flex items-center gap-3">
+          <Link
+            href="/"
+            className="flex items-center gap-2.5 group pr-2"
+            aria-label="GridBeat Home"
+          >
+            <GridBeatLogo className="hidden lg:block h-11 w-11" size={44} />
+            <span className="font-mono font-semibold text-sm tracking-tight text-white group-hover:text-cyan-200 transition-colors">
+              GridBeat
+            </span>
           </Link>
-          {/* Hide navigation on mobile */}
+          <div className="hidden md:block h-5 w-px bg-white/[0.1] mr-1" />
           <div className="hidden md:block">{renderNavigation(pathname)}</div>
         </div>
-        {/* Hide dropdowns on mobile */}
         <div className="hidden md:block">{renderDropdowns()}</div>
-      </div>
+      </header>
     </>
   );
 }

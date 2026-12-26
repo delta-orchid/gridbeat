@@ -6,7 +6,10 @@ import Guitar from "@/components/Guitar";
 import Ukulele from "@/components/Ukulele";
 import { usePreferences } from "@/contexts/PreferencesContext";
 
-import { StarIcon as StarIconSolid } from "@heroicons/react/24/solid";
+import {
+  PlayIcon,
+  StarIcon as StarIconSolid,
+} from "@heroicons/react/24/solid";
 import { StarIcon as StarIconOutline } from "@heroicons/react/24/outline";
 
 interface ChordViewProps {
@@ -42,73 +45,102 @@ export const ChordView: React.FC<ChordViewProps> = ({
   return (
     <div
       id={`chord-${note.name}`}
-      className={hasVisibleInstruments ? "mb-28" : "mb-2"}
+      className={
+        hasVisibleInstruments
+          ? "rounded-2xl bg-[#0d1118]/75 border border-white/[0.08] p-5 sm:p-6 mb-6 shadow-lg shadow-black/25"
+          : "rounded-xl bg-[#0d1118]/50 border border-white/[0.06] px-4 py-3 mb-2.5"
+      }
     >
       <div
-        className={`font-mono text-lg flex items-center gap-2 ${
-          hasVisibleInstruments ? "mb-6" : ""
+        className={`flex flex-wrap items-center gap-3 ${
+          hasVisibleInstruments ? "mb-5 pb-4 border-b border-white/[0.06]" : ""
         }`}
       >
-        <span>{`${note.name} ${chord.name} (${chordNotes.join(", ")})`}</span>
+        <div className="flex items-center gap-2.5 mr-auto">
+          <span
+            className="w-7 h-7 rounded-md flex items-center justify-center font-mono text-xs font-semibold border border-black/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] shrink-0"
+            style={{
+              backgroundColor: note.color,
+              color: note.textColor,
+            }}
+          >
+            {note.name}
+          </span>
+          <h3 className="font-sans text-lg font-semibold text-white">
+            {`${note.name} ${chord.name}`}
+          </h3>
+          <span className="font-mono text-xs text-slate-400 bg-white/[0.04] border border-white/[0.08] px-2 py-0.5 rounded-md">
+            {chordNotes.join(" · ")}
+          </span>
+        </div>
+
         <button
           onClick={() => onPlay(chordNotes)}
-          className="px-3 py-1 bg-blue-600 text-white rounded hover:bg-blue-500 active:bg-blue-700 text-sm border-2 border-gray-800 dark:border-gray-200"
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white text-xs font-mono font-medium transition-all shadow-[0_0_20px_-6px_rgba(0,132,255,0.75)] disabled:opacity-50 cursor-pointer"
           disabled={isLoading}
         >
-          Play
+          <PlayIcon className="h-3.5 w-3.5" />
+          <span>Play</span>
         </button>
+
         <button
           onClick={onToggleFavorite}
-          className={`px-3 py-1 rounded text-sm border-2 inline-flex items-center justify-center gap-2 ${
+          className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium border transition-all cursor-pointer ${
             isFavorite
-              ? "bg-yellow-500 hover:bg-yellow-400 active:bg-yellow-600 text-black border-gray-800"
-              : "bg-gray-600 hover:bg-gray-500 active:bg-gray-700 text-white border-gray-800"
+              ? "bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border-amber-400/40 shadow-[0_0_16px_-6px_rgba(245,158,11,0.5)]"
+              : "bg-white/[0.04] hover:bg-white/[0.09] text-slate-300 hover:text-white border-white/[0.08]"
           }`}
         >
           {isFavorite ? (
             <>
-              <StarIconSolid className="h-4 w-4" />
+              <StarIconSolid className="h-3.5 w-3.5 text-amber-400" />
               <span>Favorited</span>
             </>
           ) : (
             <>
-              <StarIconOutline className="h-4 w-4" />
-              <span>Add to Favorites</span>
+              <StarIconOutline className="h-3.5 w-3.5" />
+              <span>Favorite</span>
             </>
-          )}{" "}
+          )}
         </button>
       </div>
-      <div className="flex flex-wrap gap-4">
-        <div className="shrink-0 flex flex-col gap-4 max-w-full">
-          <div className="overflow-x-auto">
-            <PianoKeyboard pattern={chord.pattern} rootNote={rootNoteNumber} />
+
+      {hasVisibleInstruments && (
+        <div className="flex flex-wrap gap-5 items-start">
+          <div className="shrink-0 flex flex-col gap-5 max-w-full">
+            <div className="overflow-x-auto">
+              <PianoKeyboard
+                pattern={chord.pattern}
+                rootNote={rootNoteNumber}
+              />
+            </div>
+            <div className="flex flex-wrap gap-5 max-w-full">
+              <div className="overflow-x-auto shrink-0 min-w-0">
+                <Guitar pattern={chord.pattern} rootNote={rootNoteNumber} />
+              </div>
+              <div className="overflow-x-auto shrink-0 min-w-0">
+                <Ukulele pattern={chord.pattern} rootNote={rootNoteNumber} />
+              </div>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-4 max-w-full">
-            <div className="overflow-x-auto shrink-0 min-w-0">
-              <Guitar pattern={chord.pattern} rootNote={rootNoteNumber} />
-            </div>
-            <div className="overflow-x-auto shrink-0 min-w-0">
-              <Ukulele pattern={chord.pattern} rootNote={rootNoteNumber} />
-            </div>
+          <div className="flex flex-wrap gap-5 grow">
+            <Grid
+              controller="launchpad"
+              pattern={chord.pattern}
+              rootNote={rootNoteNumber}
+              showHeader={showGridHeaders}
+            />
+            <Grid
+              controller="push"
+              pattern={chord.pattern}
+              rootNote={rootNoteNumber}
+              scale={scale}
+              scaleRootNote={scaleRootNote}
+              showHeader={showGridHeaders}
+            />
           </div>
         </div>
-        <div className="flex flex-wrap gap-4 grow">
-          <Grid
-            controller="launchpad"
-            pattern={chord.pattern}
-            rootNote={rootNoteNumber}
-            showHeader={showGridHeaders}
-          />
-          <Grid
-            controller="push"
-            pattern={chord.pattern}
-            rootNote={rootNoteNumber}
-            scale={scale}
-            scaleRootNote={scaleRootNote}
-            showHeader={showGridHeaders}
-          />
-        </div>
-      </div>
+      )}
     </div>
   );
 };
