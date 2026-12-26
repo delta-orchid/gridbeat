@@ -56,7 +56,7 @@ const DropdownButton = ({
 }) => (
   <button
     onClick={onClick}
-    className={`px-3 py-1.5 text-xs font-mono rounded-lg border transition-all duration-150 flex items-center gap-1.5 cursor-pointer ${
+    className={`px-3 py-1.5 text-xs gb-data rounded-lg border transition-all duration-150 flex items-center gap-1.5 cursor-pointer ${
       isOpen
         ? "bg-white/[0.1] border-cyan-400/40 text-white shadow-[0_0_16px_-6px_rgba(0,240,255,0.5)]"
         : "bg-white/[0.04] border-white/[0.08] text-slate-200 hover:bg-white/[0.08] hover:border-white/[0.16] hover:text-white"
@@ -91,7 +91,7 @@ const DropdownSectionHeader = ({
   className?: string;
 }) => (
   <div
-    className={`px-3.5 py-1.5 text-[10px] uppercase tracking-widest text-slate-400 font-mono font-semibold border-b border-white/[0.06] mb-1 ${className}`}
+    className={`px-3.5 py-1.5 gb-eyebrow text-slate-400 border-b border-white/[0.06] mb-1 ${className}`}
   >
     {children}
   </div>
@@ -533,7 +533,7 @@ export function Menu() {
             aria-label="GridBeat Home"
           >
             <GridBeatLogo className="hidden lg:block h-11 w-11" size={44} />
-            <span className="font-mono font-semibold text-sm tracking-tight text-white group-hover:text-cyan-200 transition-colors">
+            <span className="font-display font-semibold text-[15px] tracking-[-0.02em] text-white group-hover:text-cyan-200 transition-colors">
               GridBeat
             </span>
           </Link>

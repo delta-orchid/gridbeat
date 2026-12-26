@@ -50,10 +50,10 @@ export default function FavoritesClient() {
       ) : (
         <div>
           <div className="mb-8 flex items-center gap-3">
-            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+            <h1 className="gb-display-title text-2xl sm:text-3xl text-white">
               Favorite Chords
             </h1>
-            <span className="font-mono text-xs bg-white/[0.06] border border-white/[0.1] px-2.5 py-1 rounded-full text-amber-300">
+            <span className="gb-data text-xs bg-white/[0.06] border border-white/[0.1] px-2.5 py-1 rounded-full text-amber-300">
               {preferences.favoriteChords.length} saved
             </span>
           </div>

@@ -8,6 +8,7 @@ import { getChordNotes, playChord, isFavoriteChord } from "@/utils/chordUtils";
 import { NOTES, CHORDS, SCALES } from "@/constants";
 import { Note, Chord, Scale } from "@/types";
 import ChordButton from "@/components/ChordBank/ChordButton";
+import { NoteText } from "@/components/NoteText";
 
 const ScaleList: React.FC<{
   scales: Scale[];
@@ -160,14 +161,17 @@ export default function ScalesClient() {
       <div className="pt-28 pb-16 mx-auto max-w-[1440px] px-4 sm:px-6">
         <div className="mb-8 flex flex-col gap-2">
           <div className="flex flex-wrap items-center gap-3">
-            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
-              {selectedRoot.name} {selectedScale.name}
+            <h1 className="gb-display-title text-2xl sm:text-3xl text-white flex items-baseline gap-2">
+              <NoteText note={selectedRoot.name} className="font-semibold" />
+              <span className="font-normal text-slate-300">
+                {selectedScale.name}
+              </span>
             </h1>
-            <span className="font-mono text-xs bg-white/[0.06] border border-white/[0.1] px-2.5 py-1 rounded-full text-cyan-300">
+            <span className="gb-data text-xs bg-white/[0.06] border border-white/[0.1] px-2.5 py-1 rounded-full text-cyan-300">
               {selectedScale.pattern.join(" - ")}
             </span>
           </div>
-          <p className="text-sm sm:text-base text-slate-400 max-w-2xl">
+          <p className="text-sm sm:text-base text-slate-400 max-w-[60ch] leading-relaxed">
             {selectedScale.description}
           </p>
         </div>

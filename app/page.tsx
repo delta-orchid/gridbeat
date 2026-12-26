@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { NOTES } from "@/constants";
+import { NoteText } from "@/components/NoteText";
 import {
   ArrowRightIcon,
   ArrowTopRightOnSquareIcon,
@@ -28,17 +29,17 @@ export default function Home() {
       <div className="relative mx-auto max-w-6xl px-6 pt-16 md:pt-20">
         {/* Hero */}
         <section className="text-center max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.04] px-3.5 py-1.5 text-xs font-mono text-cyan-300 mb-6 backdrop-blur-sm">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.04] px-3.5 py-1.5 gb-eyebrow text-cyan-300 mb-6 backdrop-blur-sm">
             <SparklesIcon className="w-3.5 h-3.5" />
             <span>Open-Source Chord &amp; Scale Visualizer</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-white leading-[1.08] mb-5">
+          <h1 className="gb-display-hero text-white mb-6">
             See music on{" "}
             <span className="gb-accent-text">every grid.</span>
           </h1>
 
-          <p className="text-base sm:text-lg text-slate-400 leading-relaxed max-w-2xl mx-auto mb-8">
+          <p className="text-base sm:text-lg text-slate-400 leading-[1.68] max-w-[54ch] mx-auto mb-9">
             Visualize chords, scales, and finger patterns across Launchpad,
             Ableton Push, piano, guitar, and ukulele—with real-time Web Audio
             synthesis right in your browser.
@@ -73,13 +74,13 @@ export default function Home() {
                 key={note.name}
                 href="/notes"
                 title={`Explore ${note.name}`}
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center font-mono text-xs font-semibold border border-black/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_2px_4px_rgba(0,0,0,0.45)] transition-transform duration-150 hover:-translate-y-0.5 hover:scale-105 select-none"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center gb-data text-xs font-semibold border border-black/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_2px_4px_rgba(0,0,0,0.45)] transition-transform duration-150 hover:-translate-y-0.5 hover:scale-105 select-none"
                 style={{
                   backgroundColor: note.color,
                   color: note.textColor,
                 }}
               >
-                {note.name}
+                <NoteText note={note.name} />
               </Link>
             ))}
           </div>
@@ -89,10 +90,10 @@ export default function Home() {
         <section className="mt-20">
           <div className="flex items-end justify-between mb-6">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-widest text-cyan-400 mb-1.5">
+              <p className="gb-eyebrow text-cyan-400 mb-2">
                 Why GridBeat
               </p>
-              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+              <h2 className="gb-display-title text-2xl sm:text-3xl text-white">
                 Built for intuition, not memorization
               </h2>
             </div>
@@ -104,7 +105,7 @@ export default function Home() {
               <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/12 border border-cyan-400/20 text-cyan-300 mb-5">
                 <MusicalNoteIcon className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-semibold text-white mb-2.5">
+              <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-white mb-2.5">
                 The Truth About Music
               </h3>
               <p className="text-sm text-slate-400 mb-4 leading-relaxed">
@@ -131,7 +132,7 @@ export default function Home() {
               <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/12 border border-blue-400/20 text-blue-300 mb-5">
                 <SparklesIcon className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-semibold text-white mb-2.5">
+              <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-white mb-2.5">
                 Start With Electronic Music
               </h3>
               <p className="text-sm text-slate-400 mb-4 leading-relaxed">
@@ -150,7 +151,7 @@ export default function Home() {
               <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-violet-500/12 border border-violet-400/20 text-violet-300 mb-5">
                 <Squares2X2Icon className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-semibold text-white mb-2.5">
+              <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-white mb-2.5">
                 Use Grid Controllers
               </h3>
               <p className="text-sm text-slate-400 mb-4 leading-relaxed">
@@ -190,10 +191,10 @@ export default function Home() {
         <section className="mt-20">
           <div className="flex items-end justify-between mb-6">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-widest text-violet-400 mb-1.5">
+              <p className="gb-eyebrow text-violet-400 mb-2">
                 Ecosystem
               </p>
-              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+              <h2 className="gb-display-title text-2xl sm:text-3xl text-white">
                 Companion tools &amp; AI integrations
               </h2>
             </div>
@@ -205,7 +206,7 @@ export default function Home() {
               <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500/15 to-blue-500/15 border border-white/[0.1] text-cyan-300 mb-5">
                 <ClockIcon className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-semibold text-white mb-2">
+              <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-white mb-2">
                 Time Circle
               </h3>
               <p className="text-sm text-slate-400 mb-4 leading-relaxed">
@@ -240,7 +241,7 @@ export default function Home() {
               <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500/15 to-violet-500/15 border border-white/[0.1] text-blue-300 mb-5">
                 <HandRaisedIcon className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-semibold text-white mb-2">
+              <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-white mb-2">
                 Pento Beat
               </h3>
               <p className="text-sm text-slate-400 mb-4 leading-relaxed">
@@ -283,7 +284,7 @@ export default function Home() {
               <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500/15 to-cyan-500/15 border border-white/[0.1] text-violet-300 mb-5">
                 <CpuChipIcon className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-semibold text-white mb-2">
+              <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-white mb-2">
                 AI &amp; Music MCPs
               </h3>
               <p className="text-sm text-slate-400 mb-4 leading-relaxed">

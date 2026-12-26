@@ -8,6 +8,7 @@ import { usePreferences } from "@/contexts/PreferencesContext";
 import { useInstrument } from "@/hooks/useInstrument";
 import * as Tone from "tone";
 import LoadingSpinner from "@/components/LoadingSpinner";
+import { NoteText } from "@/components/NoteText";
 
 interface GuitarStringProps {
   startNote: Note;
@@ -56,7 +57,7 @@ const GuitarString: React.FC<GuitarStringProps> = ({
           <div
             key={index}
             className={`
-              flex items-center justify-center cursor-pointer font-mono text-xs font-semibold
+              flex items-center justify-center cursor-pointer gb-data text-xs font-semibold
               hover:saturate-[1.6] active:brightness-110 transition-all duration-100
               select-none border-r border-white/[0.12] last:border-r-0
               ${index === 0 ? "w-12 border-r-2 border-r-white/[0.25]" : "w-16"}
@@ -71,7 +72,7 @@ const GuitarString: React.FC<GuitarStringProps> = ({
               onPlay(note, stringOctave + octaveShift);
             }}
           >
-            {note.name}
+            <NoteText note={note.name} />
           </div>
         );
       })}
@@ -125,7 +126,7 @@ const Guitar: React.FC<GuitarProps> = ({
     <div className="w-fit max-w-full overflow-x-auto p-3 rounded-2xl bg-[#070a0f] border border-white/[0.09] shadow-inner shadow-black/70">
       <div className="border border-white/[0.1] rounded-lg overflow-hidden">
         {/* Fret numbers */}
-        <div className="flex h-7 border-b border-white/[0.1] bg-[#0d1118] font-mono text-[11px]">
+        <div className="flex h-7 border-b border-white/[0.1] bg-[#0d1118] gb-data text-[11px]">
           <div className="w-12 flex items-center justify-center border-r-2 border-white/[0.25] text-slate-500">
             0
           </div>
