@@ -79,20 +79,20 @@ export const ChordView: React.FC<ChordViewProps> = ({
         </button>
       </div>
       <div className="flex flex-wrap gap-4">
-        <div className="flex-shrink-0 flex flex-col gap-4 max-w-full">
+        <div className="shrink-0 flex flex-col gap-4 max-w-full">
           <div className="overflow-x-auto">
             <PianoKeyboard pattern={chord.pattern} rootNote={rootNoteNumber} />
           </div>
           <div className="flex flex-wrap gap-4 max-w-full">
-            <div className="overflow-x-auto flex-shrink-0 min-w-0">
+            <div className="overflow-x-auto shrink-0 min-w-0">
               <Guitar pattern={chord.pattern} rootNote={rootNoteNumber} />
             </div>
-            <div className="overflow-x-auto flex-shrink-0 min-w-0">
+            <div className="overflow-x-auto shrink-0 min-w-0">
               <Ukulele pattern={chord.pattern} rootNote={rootNoteNumber} />
             </div>
           </div>
         </div>
-        <div className="flex flex-wrap gap-4 flex-grow">
+        <div className="flex flex-wrap gap-4 grow">
           <Grid
             controller="launchpad"
             pattern={chord.pattern}

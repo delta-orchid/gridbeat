@@ -115,6 +115,28 @@ const getInstrumentLabel = (instrument: Instrument): string =>
     ukulele: "Ukulele",
   })[instrument];
 
+const MobileNotice = () => (
+  <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-900 p-4 text-center md:hidden">
+    <div className="max-w-sm">
+      <Image
+        src="/logo.png"
+        alt="GridBeat Logo"
+        width={64}
+        height={64}
+        priority
+        className="h-14 w-auto mx-auto mb-4"
+      />
+      <h2 className="text-xl font-bold font-mono text-white mb-2">
+        Desktop & Tablet Only
+      </h2>
+      <p className="text-zinc-300 font-sans">
+        GridBeat is optimized for tablets and computers. Please visit us on a
+        larger screen for the best experience.
+      </p>
+    </div>
+  </div>
+);
+
 // Main Menu Component
 export function Menu() {
   const { preferences, updatePreferences } = usePreferences();
@@ -461,28 +483,6 @@ export function Menu() {
             ))}
           </DropdownContainer>
         )}
-      </div>
-    </div>
-  );
-
-  const MobileNotice = () => (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-900 p-4 text-center md:hidden">
-      <div className="max-w-sm">
-        <Image
-          src="/logo.png"
-          alt="GridBeat Logo"
-          width={64}
-          height={64}
-          priority
-          className="h-14 w-auto mx-auto mb-4"
-        />
-        <h2 className="text-xl font-bold font-mono text-white mb-2">
-          Desktop & Tablet Only
-        </h2>
-        <p className="text-zinc-300 font-sans">
-          GridBeat is optimized for tablets and computers. Please visit us on a
-          larger screen for the best experience.
-        </p>
       </div>
     </div>
   );
