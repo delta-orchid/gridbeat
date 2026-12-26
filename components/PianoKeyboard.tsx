@@ -8,6 +8,7 @@ import { usePreferences } from "@/contexts/PreferencesContext";
 import { useInstrument } from "@/hooks/useInstrument";
 import * as Tone from "tone";
 import LoadingSpinner from "@/components/LoadingSpinner";
+import { NoteText } from "@/components/NoteText";
 
 interface PianoKeyProps {
   note: Note;
@@ -39,7 +40,7 @@ const PianoKey: React.FC<PianoKeyProps> = ({
             ? "h-32 w-8 -mx-4 z-10 pl-1 pt-16 rounded-b-md shadow-[0_6px_12px_rgba(0,0,0,0.65)]"
             : "h-48 w-12 pl-4 pt-36 rounded-b-md"
         }
-        relative border border-black/50 font-mono text-xs font-semibold cursor-pointer select-none transition-all duration-100 hover:saturate-[1.5] active:translate-y-[1px]
+        relative border border-black/50 gb-data text-xs font-semibold cursor-pointer select-none transition-all duration-100 hover:saturate-[1.5] active:translate-y-[1px]
       `}
       data-note={`${note.name}${octave}`}
       style={{
@@ -52,7 +53,7 @@ const PianoKey: React.FC<PianoKeyProps> = ({
       }}
       onClick={() => onPlay(note, octave + 2)}
     >
-      {note.name}
+      <NoteText note={note.name} />
     </div>
   );
 };

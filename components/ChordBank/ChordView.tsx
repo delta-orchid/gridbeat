@@ -11,6 +11,7 @@ import {
   StarIcon as StarIconSolid,
 } from "@heroicons/react/24/solid";
 import { StarIcon as StarIconOutline } from "@heroicons/react/24/outline";
+import { NoteText } from "@/components/NoteText";
 
 interface ChordViewProps {
   note: Note;
@@ -58,19 +59,27 @@ export const ChordView: React.FC<ChordViewProps> = ({
       >
         <div className="flex items-center gap-2.5 mr-auto">
           <span
-            className="w-7 h-7 rounded-md flex items-center justify-center font-mono text-xs font-semibold border border-black/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] shrink-0"
+            className="w-7 h-7 rounded-md flex items-center justify-center gb-data text-xs font-semibold border border-black/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] shrink-0"
             style={{
               backgroundColor: note.color,
               color: note.textColor,
             }}
           >
-            {note.name}
+            <NoteText note={note.name} />
           </span>
-          <h3 className="font-sans text-lg font-semibold text-white">
-            {`${note.name} ${chord.name}`}
+          <h3 className="font-display text-xl tracking-[-0.02em] text-white flex items-baseline gap-1.5">
+            <NoteText note={note.name} className="font-semibold" />
+            <span className="font-normal text-slate-300 text-lg">
+              {chord.name}
+            </span>
           </h3>
-          <span className="font-mono text-xs text-slate-400 bg-white/[0.04] border border-white/[0.08] px-2 py-0.5 rounded-md">
-            {chordNotes.join(" · ")}
+          <span className="gb-data text-xs text-slate-400 bg-white/[0.04] border border-white/[0.08] px-2.5 py-0.5 rounded-md">
+            {chordNotes.map((cn, idx) => (
+              <React.Fragment key={cn}>
+                {idx > 0 && <span className="text-slate-600 mx-1">·</span>}
+                <NoteText note={cn} />
+              </React.Fragment>
+            ))}
           </span>
         </div>
 

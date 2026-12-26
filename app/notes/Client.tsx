@@ -7,6 +7,7 @@ import * as Tone from "tone";
 import { usePreferences } from "@/contexts/PreferencesContext";
 import { useInstrument } from "@/hooks/useInstrument";
 import LoadingSpinner from "@/components/LoadingSpinner";
+import { NoteText } from "@/components/NoteText";
 import {
   AdjustmentsHorizontalIcon,
   MusicalNoteIcon,
@@ -53,7 +54,7 @@ export default function NotesClient() {
           {NOTES.map((note) => (
             <button
               key={note.alias}
-              className="w-10 h-10 flex items-center justify-center rounded-lg font-mono text-sm font-medium bg-white/[0.05] border border-white/[0.12] text-slate-200 cursor-pointer hover:bg-white/[0.12] hover:border-cyan-400/40 active:scale-95 transition-all select-none"
+              className="w-10 h-10 flex items-center justify-center rounded-lg gb-data text-sm font-medium bg-white/[0.05] border border-white/[0.12] text-slate-200 cursor-pointer hover:bg-white/[0.12] hover:border-cyan-400/40 active:scale-95 transition-all select-none"
               onClick={() => playNote(note.name)}
             >
               {note.alias}
@@ -70,14 +71,14 @@ export default function NotesClient() {
           {NOTES.map((note) => (
             <button
               key={note.name}
-              className="w-10 h-10 flex items-center justify-center rounded-lg font-mono text-sm font-semibold border border-black/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_2px_4px_rgba(0,0,0,0.45)] cursor-pointer hover:scale-105 hover:saturate-150 active:scale-95 transition-transform select-none"
+              className="w-10 h-10 flex items-center justify-center rounded-lg gb-data text-sm font-semibold border border-black/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_2px_4px_rgba(0,0,0,0.45)] cursor-pointer hover:scale-105 hover:saturate-150 active:scale-95 transition-transform select-none"
               style={{
                 backgroundColor: note.color,
                 color: note.textColor,
               }}
               onClick={() => playNote(note.name)}
             >
-              {note.name}
+              <NoteText note={note.name} />
             </button>
           ))}
         </div>
@@ -99,14 +100,14 @@ export default function NotesClient() {
           {NOTES.map((note) => (
             <button
               key={note.name}
-              className={`w-10 h-10 flex items-center justify-center rounded-lg font-mono text-sm font-medium border cursor-pointer hover:scale-105 active:scale-95 transition-transform select-none ${
+              className={`w-10 h-10 flex items-center justify-center rounded-lg gb-data text-sm font-medium border cursor-pointer hover:scale-105 active:scale-95 transition-transform select-none ${
                 !note.natural
                   ? "bg-[#131a24] border-white/[0.15] text-slate-200"
                   : "bg-slate-100 border-black/20 text-slate-900"
               }`}
               onClick={() => playNote(note.name)}
             >
-              {note.name}
+              <NoteText note={note.name} />
             </button>
           ))}
         </div>

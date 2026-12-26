@@ -8,6 +8,7 @@ import { PianoSamplerSingleton } from "@/utils/PianoSamplerSingleton";
 import * as Tone from "tone";
 import { useInstrument } from "@/hooks/useInstrument";
 import LoadingSpinner from "@/components/LoadingSpinner";
+import { NoteText } from "@/components/NoteText";
 import {
   GridCell,
   buildLaunchpadGrid,
@@ -84,7 +85,7 @@ const Grid: React.FC<GridProps> = ({
   return (
     <div className="inline-flex flex-col">
       {showHeader && (
-        <div className="font-mono text-[10px] uppercase tracking-widest text-slate-400 mb-1.5 ml-1">
+        <div className="gb-eyebrow text-[10px] text-slate-400 mb-1.5 ml-1">
           {headerLabel}
         </div>
       )}
@@ -101,7 +102,7 @@ const Grid: React.FC<GridProps> = ({
                 <button
                   type="button"
                   key={`${rowIndex}-${columnIndex}`}
-                  className="w-12 h-12 flex items-center justify-center rounded-lg border border-black/30 font-mono text-xs font-semibold cursor-pointer shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_2px_4px_rgba(0,0,0,0.45)] transition-transform duration-100 hover:scale-[1.04] hover:saturate-[1.5] active:scale-[0.95] select-none"
+                  className="w-12 h-12 flex items-center justify-center rounded-lg border border-black/30 gb-data text-xs font-semibold cursor-pointer shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_2px_4px_rgba(0,0,0,0.45)] transition-transform duration-100 hover:scale-[1.04] hover:saturate-[1.5] active:scale-[0.95] select-none"
                   style={{
                     backgroundColor: cell.note.color,
                     color: cell.note.textColor,
@@ -110,7 +111,7 @@ const Grid: React.FC<GridProps> = ({
                   }}
                   onClick={() => playNote(cell)}
                 >
-                  {cell.note.name}
+                  <NoteText note={cell.note.name} />
                 </button>
               );
             })}
