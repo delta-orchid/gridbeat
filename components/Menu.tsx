@@ -5,6 +5,7 @@ import { useState, useRef } from "react";
 import { GridWidth, Instrument, PushLayout, PushMode, SynthType } from "@/types";
 import Link from "next/link";
 import Image from "next/image";
+import { GridBeatLogo } from "@/components/GridBeatLogo";
 import { useClickOutside } from "@/hooks/useClickOutside";
 import { usePathname } from "next/navigation";
 
@@ -493,14 +494,7 @@ export function Menu() {
       <div ref={menuRef} className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between p-2 bg-zinc-900 text-zinc-100 font-mono">
         <div className="flex items-center gap-0">
           <Link href="/" className="flex items-center">
-            <Image
-              src="/logo.png"
-              alt="GridBeat Logo"
-              width={64}
-              height={64}
-              priority
-              className="hidden lg:block h-14 w-14 object-contain"
-            />
+            <GridBeatLogo className="hidden lg:block h-14 w-14" size={56} />
           </Link>
           {/* Hide navigation on mobile */}
           <div className="hidden md:block">{renderNavigation(pathname)}</div>
