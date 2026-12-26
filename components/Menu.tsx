@@ -30,17 +30,30 @@ const CONSTANTS = {
     { value: "poly", label: "Synth" },
     { value: "piano", label: "Piano" },
   ] as const,
-  NAV_LINKS: [
-    { href: "/notes", label: "Notes" },
-    { href: "/chords", label: "Chords" },
-    { href: "/scales", label: "Scales" },
-    { href: "/favorites", label: "Favorites" },
-    { href: "/about", label: "About" },
+  PRACTICE_LINKS: [
+    { href: "/chords", label: "Chords", subtitle: "Multi-instrument chord bank" },
+    { href: "/scales", label: "Scales", subtitle: "Scales & diatonic chords" },
+    {
+      href: "/favorites",
+      label: "Favorites",
+      subtitle: "Your saved chord library",
+    },
   ],
-  TOOL_LINKS: [
-    { href: "/time-circle", label: "Time Circle" },
-    { href: "/pento-beat", label: "Pento Beat" },
-    { href: "/mcps", label: "MCPs" },
+  TRAINER_LINKS: [
+    {
+      href: "/time-circle",
+      label: "Time Circle",
+      subtitle: "Harmony & progression wheel",
+    },
+    {
+      href: "/pento-beat",
+      label: "Pento Beat",
+      subtitle: "Rhythm & pentatonic trainer",
+    },
+  ],
+  DIRECT_LINKS: [
+    { href: "/mcps", label: "AI Tools" },
+    { href: "/about", label: "About" },
   ],
 } as const;
 
@@ -151,9 +164,10 @@ const MobileNotice = () => (
         Desktop &amp; Tablet Only
       </h2>
       <p className="text-sm text-slate-400 font-sans leading-relaxed">
-        GridBeat is optimized for tablets and computers so interactive pads,
-        keyboards, and fretboards have room to breathe. Please visit on a larger
-        screen for the best experience.
+        GridBeat&apos;s music learning and practice tools are optimized for
+        tablets and computers so interactive pads, keyboards, and fretboards
+        have room to breathe. Please visit on a larger screen for the best
+        experience.
       </p>
     </div>
   </div>
@@ -219,59 +233,64 @@ export function Menu() {
   };
 
   const renderNavigation = (currentPath: string) => {
-    const primaryNav = CONSTANTS.NAV_LINKS.slice(0, 4);
-    const secondaryNav = CONSTANTS.NAV_LINKS.slice(4);
-    const isToolActive = CONSTANTS.TOOL_LINKS.some(
+    const isPracticeActive = CONSTANTS.PRACTICE_LINKS.some(
+      (t) => t.href === currentPath,
+    );
+    const isTrainersActive = CONSTANTS.TRAINER_LINKS.some(
       (t) => t.href === currentPath,
     );
 
     return (
       <nav className="flex items-center gap-1">
-        {primaryNav.map(({ href, label }) =>
-          renderNavLink(href, label, currentPath),
-        )}
+        {/* Basics direct link */}
+        {renderNavLink("/basics", "Basics", currentPath)}
 
-        {/* Tools Dropdown */}
+        {/* Practice Dropdown */}
         <div className="relative">
           <button
-            onClick={() => toggleDropdown("tools")}
+            onClick={() => toggleDropdown("practice")}
             className={`relative px-3.5 py-1.5 text-sm font-sans rounded-lg transition-colors duration-150 flex items-center gap-1.5 cursor-pointer ${
-              isToolActive || openDropdown === "tools"
+              isPracticeActive || openDropdown === "practice"
                 ? "bg-white/[0.08] border border-white/[0.1] text-white font-medium"
                 : "border border-transparent text-slate-400 hover:text-white hover:bg-white/[0.04]"
             }`}
           >
-            <span>Tools</span>
+            <span>Practice</span>
             <ChevronDownIcon
               className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                openDropdown === "tools" ? "rotate-180 text-cyan-300" : ""
+                openDropdown === "practice" ? "rotate-180 text-cyan-300" : ""
               }`}
             />
           </button>
           <AnimatePresence>
-            {openDropdown === "tools" && (
+            {openDropdown === "practice" && (
               <motion.div
                 initial={{ opacity: 0, y: 6, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 4, scale: 0.98 }}
                 transition={{ duration: 0.14, ease: "easeOut" }}
-                className="absolute left-0 mt-2 py-1.5 w-48 bg-[#131a24]/95 backdrop-blur-xl rounded-xl shadow-2xl shadow-black/60 border border-white/[0.1] z-50 overflow-hidden"
+                className="absolute left-0 mt-2 py-1.5 w-60 bg-[#131a24]/95 backdrop-blur-xl rounded-xl shadow-2xl shadow-black/60 border border-white/[0.1] z-50 overflow-hidden"
               >
-                <DropdownSectionHeader>Ecosystem</DropdownSectionHeader>
-                {CONSTANTS.TOOL_LINKS.map(({ href, label }) => {
+                <DropdownSectionHeader>Daily Practice</DropdownSectionHeader>
+                {CONSTANTS.PRACTICE_LINKS.map(({ href, label, subtitle }) => {
                   const isSelected = currentPath === href;
                   return (
                     <Link
                       key={href}
                       href={href}
                       onClick={() => setOpenDropdown(null)}
-                      className={`block w-full text-left px-3.5 py-1.5 text-sm font-sans transition-colors duration-150 ${
+                      className={`block w-full text-left px-3.5 py-2 transition-colors duration-150 ${
                         isSelected
-                          ? "bg-cyan-500/15 text-cyan-200 font-medium"
-                          : "text-slate-300 hover:bg-white/[0.06] hover:text-white"
+                          ? "bg-cyan-500/15 text-cyan-200"
+                          : "text-slate-200 hover:bg-white/[0.06] hover:text-white"
                       }`}
                     >
-                      {label}
+                      <div className="text-sm font-sans font-medium">
+                        {label}
+                      </div>
+                      <div className="text-xs font-sans text-slate-400">
+                        {subtitle}
+                      </div>
                     </Link>
                   );
                 })}
@@ -280,7 +299,62 @@ export function Menu() {
           </AnimatePresence>
         </div>
 
-        {secondaryNav.map(({ href, label }) =>
+        {/* Trainers Dropdown */}
+        <div className="relative">
+          <button
+            onClick={() => toggleDropdown("trainers")}
+            className={`relative px-3.5 py-1.5 text-sm font-sans rounded-lg transition-colors duration-150 flex items-center gap-1.5 cursor-pointer ${
+              isTrainersActive || openDropdown === "trainers"
+                ? "bg-white/[0.08] border border-white/[0.1] text-white font-medium"
+                : "border border-transparent text-slate-400 hover:text-white hover:bg-white/[0.04]"
+            }`}
+          >
+            <span>Trainers</span>
+            <ChevronDownIcon
+              className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                openDropdown === "trainers" ? "rotate-180 text-cyan-300" : ""
+              }`}
+            />
+          </button>
+          <AnimatePresence>
+            {openDropdown === "trainers" && (
+              <motion.div
+                initial={{ opacity: 0, y: 6, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 4, scale: 0.98 }}
+                transition={{ duration: 0.14, ease: "easeOut" }}
+                className="absolute left-0 mt-2 py-1.5 w-60 bg-[#131a24]/95 backdrop-blur-xl rounded-xl shadow-2xl shadow-black/60 border border-white/[0.1] z-50 overflow-hidden"
+              >
+                <DropdownSectionHeader>Interactive Trainers</DropdownSectionHeader>
+                {CONSTANTS.TRAINER_LINKS.map(({ href, label, subtitle }) => {
+                  const isSelected = currentPath === href;
+                  return (
+                    <Link
+                      key={href}
+                      href={href}
+                      onClick={() => setOpenDropdown(null)}
+                      className={`block w-full text-left px-3.5 py-2 transition-colors duration-150 ${
+                        isSelected
+                          ? "bg-cyan-500/15 text-cyan-200"
+                          : "text-slate-200 hover:bg-white/[0.06] hover:text-white"
+                      }`}
+                    >
+                      <div className="text-sm font-sans font-medium">
+                        {label}
+                      </div>
+                      <div className="text-xs font-sans text-slate-400">
+                        {subtitle}
+                      </div>
+                    </Link>
+                  );
+                })}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+
+        {/* Direct Links: AI Tools & About */}
+        {CONSTANTS.DIRECT_LINKS.map(({ href, label }) =>
           renderNavLink(href, label, currentPath),
         )}
       </nav>

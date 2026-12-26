@@ -32,7 +32,7 @@ export default function AboutPage() {
                 .
               </p>
               <p className="text-base sm:text-lg mb-3 sm:mb-4 font-sans">
-                As a lifelong builder, Leonid created <strong>GridBeat</strong>, <strong>Time Circle</strong>, and <strong>Pento Beat</strong> to solve a fundamental problem in music education: bridge the gap between abstract music theory and intuitive, hands-on musical expression. By translating complex chord formulas, scale modes, and harmonic voicings into real-time interactive finger patterns across isomorphic grid controllers (Novation Launchpad, Ableton Push), piano keyboards, acoustic fretboards (guitar and ukulele), and computer vision hand tracking, these tools turn theory into immediate muscle memory.
+                As a lifelong builder, Leonid created <strong>GridBeat</strong>—a complete open-source music learning and practice suite uniting visual grid tools, <strong>Time Circle</strong> (theory &amp; harmony), <strong>Pento Beat</strong> (rhythm &amp; scale practice), and deterministic <strong>Music MCPs</strong> (AI-accelerated learning)—to solve a fundamental problem in music education: bridge the gap between abstract music theory and intuitive, hands-on musical expression.
               </p>
               <p className="text-base sm:text-lg mb-6 font-sans">
                 Leonid also engineered the official GridBeat and Time Circle Model Context Protocol (MCP) servers, empowering AI coding assistants with deterministic chord calculations, vector PDF sheet generation, and DAW-ready MIDI exports.

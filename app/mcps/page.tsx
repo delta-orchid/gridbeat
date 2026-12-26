@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Model Context Protocol (MCP) Servers - GridBeat & Time Circle | GridBeat",
+  title: "AI Music Tools & MCPs — Learn Faster with AI | GridBeat",
   description:
-    "Empower AI assistants with deterministic chord shapes, space-maximized vector PDF chord sheet generation, algorithmic harmony mutation, and multi-track MIDI export using the GridBeat and Time Circle MCP servers.",
+    "Get better at music faster with AI. Connect Claude, Cursor, Antigravity, or Windsurf to GridBeat and Time Circle MCP servers for zero-hallucination chord shapes, printable PDF practice sheets, custom backing tracks, and MIDI export.",
   alternates: {
     canonical: "https://www.gridbeat.wiki/mcps",
   },
@@ -14,11 +14,39 @@ export const metadata: Metadata = {
 export default function MCPsPage() {
   return (
     <div className="mx-auto max-w-4xl px-6 py-12">
+            {/* Lead Card: Learn Music Faster with AI */}
+            <ContentCard
+              title="Learn Music Faster with AI"
+              emoji="✨"
+              headingLevel="h1"
+            >
+              <p className="text-base sm:text-lg mb-3 sm:mb-4 font-sans">
+                AI assistants are great at explaining concepts, but on their own they frequently hallucinate guitar frets, invent impossible piano fingerings, and can&apos;t play audio. <strong>GridBeat&apos;s Music MCPs</strong> give your AI deterministic music theory engines so it becomes a reliable, hands-on practice partner.
+              </p>
+              <p className="text-base sm:text-lg mb-3 sm:mb-4 font-sans">
+                Once connected, you can ask your AI assistant in plain English to build tailored practice material in seconds:
+              </p>
+              <ul className="list-disc list-inside text-base sm:text-lg space-y-2 font-sans mb-2">
+                <li>
+                  <em>&ldquo;Generate a printable PDF chord sheet for Autumn Leaves on Novation Launchpad and Guitar.&rdquo;</em>
+                </li>
+                <li>
+                  <em>&ldquo;Show me exact finger positions for a Cmaj9 chord across Ableton Push, piano, and ukulele.&rdquo;</em>
+                </li>
+                <li>
+                  <em>&ldquo;Build a 12-bar blues backing track in G with walking bass, add harmonic spice, and export a multi-track MIDI file.&rdquo;</em>
+                </li>
+                <li>
+                  <em>&ldquo;Turn this pop progression into a neo-soul turnaround and play it live in Time Circle.&rdquo;</em>
+                </li>
+              </ul>
+            </ContentCard>
+
             {/* Card 1: GridBeat MCP */}
             <ContentCard
               title="GridBeat MCP"
               emoji="🎛️"
-              headingLevel="h1"
+              headingLevel="h2"
             >
               <p className="text-base sm:text-lg mb-3 sm:mb-4 font-sans">
                 <strong>gridbeat-mcp</strong> is a production-grade Model Context Protocol (MCP) server that connects AI coding assistants, including Claude Desktop, Cursor, Antigravity, and Windsurf, directly to the GridBeat Chord Shapes engine.
