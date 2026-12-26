@@ -108,7 +108,7 @@ export default function Home() {
               <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-white mb-2.5">
                 The Truth About Music
               </h3>
-              <p className="text-sm text-slate-400 mb-4 leading-relaxed">
+              <p className="text-[15px] text-slate-300 mb-4 leading-relaxed">
                 Just like human language, music is an{" "}
                 <a
                   href="https://www.amazon.com/Language-Instinct-How-Mind-Creates/dp/1491514981"
@@ -120,7 +120,7 @@ export default function Home() {
                 </a>
                 . Anyone can learn to play, regardless of age or background.
               </p>
-              <ul className="space-y-2 text-sm text-slate-300 list-disc list-inside marker:text-cyan-400/70">
+              <ul className="space-y-2 text-[14px] leading-relaxed text-slate-200/90 list-disc list-outside pl-4 marker:text-cyan-400/80">
                 <li>Music unifies and equalizes people everywhere.</li>
                 <li>Learning is simpler than it seems—just start.</li>
                 <li>Treat it as a marathon, not a sprint.</li>
@@ -135,11 +135,11 @@ export default function Home() {
               <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-white mb-2.5">
                 Start With Electronic Music
               </h3>
-              <p className="text-sm text-slate-400 mb-4 leading-relaxed">
+              <p className="text-[15px] text-slate-300 mb-4 leading-relaxed">
                 Separate music theory from mechanical instrument hurdles so you
                 can make music right away.
               </p>
-              <ul className="space-y-2 text-sm text-slate-300 list-disc list-inside marker:text-blue-400/70">
+              <ul className="space-y-2 text-[14px] leading-relaxed text-slate-200/90 list-disc list-outside pl-4 marker:text-blue-400/80">
                 <li>Learn one layout, play hundreds of instruments.</li>
                 <li>Build rhythm, looping, and sound design skills fast.</li>
                 <li>Transfer theory directly to guitar and piano.</li>
@@ -154,11 +154,11 @@ export default function Home() {
               <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-white mb-2.5">
                 Use Grid Controllers
               </h3>
-              <p className="text-sm text-slate-400 mb-4 leading-relaxed">
+              <p className="text-[15px] text-slate-300 mb-4 leading-relaxed">
                 Isomorphic pads like the Novation Launchpad turn chords into
                 repeatable geometric shapes.
               </p>
-              <ul className="space-y-2 text-sm text-slate-300 list-disc list-inside marker:text-violet-400/70">
+              <ul className="space-y-2 text-[14px] leading-relaxed text-slate-200/90 list-disc list-outside pl-4 marker:text-violet-400/80">
                 <li>
                   Affordable from{" "}
                   <a
@@ -209,19 +209,19 @@ export default function Home() {
               <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-white mb-2">
                 Time Circle
               </h3>
-              <p className="text-sm text-slate-400 mb-4 leading-relaxed">
+              <p className="text-[15px] text-slate-300 mb-4 leading-relaxed">
                 Algorithmic harmony and backing track generator built in Rust
                 and WebAssembly with procedural SoundFont audio and MIDI export.
               </p>
-              <ul className="space-y-1.5 text-sm text-slate-300 list-disc list-inside marker:text-cyan-400/60 mb-6 flex-1">
+              <ul className="space-y-2 text-[14px] leading-relaxed text-slate-200/90 list-disc list-outside pl-4 marker:text-cyan-400/75 mb-6 flex-1">
                 <li>17 presets across Blues, Pop/Rock, and Soul/R&amp;B.</li>
                 <li>Radial clockwork wheel with dynamic harmonic mutation.</li>
                 <li>Multi-track rhythm section (chords, bass, drums).</li>
               </ul>
-              <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-white/[0.06] text-sm font-medium">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-4 border-t border-white/[0.06] text-sm font-medium">
                 <Link
                   href="/time-circle"
-                  className="inline-flex items-center gap-1 text-cyan-400 hover:text-cyan-300 transition-colors"
+                  className="inline-flex items-center gap-1 whitespace-nowrap text-cyan-400 hover:text-cyan-300 transition-colors"
                 >
                   Learn More <ArrowRightIcon className="w-3.5 h-3.5" />
                 </Link>
@@ -229,7 +229,7 @@ export default function Home() {
                   href="https://time-circle.gridbeat.wiki/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-slate-400 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1 whitespace-nowrap text-slate-300 hover:text-white transition-colors"
                 >
                   Live App <ArrowTopRightOnSquareIcon className="w-3.5 h-3.5" />
                 </a>
@@ -244,19 +244,19 @@ export default function Home() {
               <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-white mb-2">
                 Pento Beat
               </h3>
-              <p className="text-sm text-slate-400 mb-4 leading-relaxed">
+              <p className="text-[15px] text-slate-300 mb-4 leading-relaxed">
                 Train your rhythmic pocket and internalize pentatonic scales
                 using webcam hand tracking powered by MediaPipe and Tone.js.
               </p>
-              <ul className="space-y-1.5 text-sm text-slate-300 list-disc list-inside marker:text-blue-400/60 mb-6 flex-1">
+              <ul className="space-y-2 text-[14px] leading-relaxed text-slate-200/90 list-disc list-outside pl-4 marker:text-blue-400/75 mb-6 flex-1">
                 <li>100% in-browser hand landmark computer vision.</li>
                 <li>Major, Minor, and Egyptian Pentatonic voicings.</li>
                 <li>Millisecond timing evaluator + keyboard fallback.</li>
               </ul>
-              <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-white/[0.06] text-sm font-medium">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-4 border-t border-white/[0.06] text-sm font-medium">
                 <Link
                   href="/pento-beat"
-                  className="inline-flex items-center gap-1 text-cyan-400 hover:text-cyan-300 transition-colors"
+                  className="inline-flex items-center gap-1 whitespace-nowrap text-cyan-400 hover:text-cyan-300 transition-colors"
                 >
                   Learn More <ArrowRightIcon className="w-3.5 h-3.5" />
                 </Link>
@@ -264,7 +264,7 @@ export default function Home() {
                   href="https://pentobeat.gridbeat.wiki/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-slate-400 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1 whitespace-nowrap text-slate-300 hover:text-white transition-colors"
                 >
                   Live App <ArrowTopRightOnSquareIcon className="w-3.5 h-3.5" />
                 </a>
@@ -272,7 +272,7 @@ export default function Home() {
                   href="https://github.com/delta-orchid/pento-beat"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-slate-400 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1 whitespace-nowrap text-slate-300 hover:text-white transition-colors"
                 >
                   GitHub <ArrowTopRightOnSquareIcon className="w-3.5 h-3.5" />
                 </a>
@@ -287,19 +287,19 @@ export default function Home() {
               <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-white mb-2">
                 AI &amp; Music MCPs
               </h3>
-              <p className="text-sm text-slate-400 mb-4 leading-relaxed">
+              <p className="text-[15px] text-slate-300 mb-4 leading-relaxed">
                 Connect Claude, Cursor, Antigravity, and Windsurf directly to
                 deterministic chord math and generative rhythm engines via MCP.
               </p>
-              <ul className="space-y-1.5 text-sm text-slate-300 list-disc list-inside marker:text-violet-400/60 mb-6 flex-1">
+              <ul className="space-y-2 text-[14px] leading-relaxed text-slate-200/90 list-disc list-outside pl-4 marker:text-violet-400/75 mb-6 flex-1">
                 <li>GridBeat MCP: exact chord shapes &amp; PDF sheets.</li>
                 <li>Time Circle MCP: 15 harmony &amp; MIDI export tools.</li>
                 <li>Zero-hallucination music theory with live sync.</li>
               </ul>
-              <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-white/[0.06] text-sm font-medium">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-4 border-t border-white/[0.06] text-sm font-medium">
                 <Link
                   href="/mcps"
-                  className="inline-flex items-center gap-1 text-cyan-400 hover:text-cyan-300 transition-colors"
+                  className="inline-flex items-center gap-1 whitespace-nowrap text-cyan-400 hover:text-cyan-300 transition-colors"
                 >
                   Explore MCPs <ArrowRightIcon className="w-3.5 h-3.5" />
                 </Link>
@@ -307,7 +307,7 @@ export default function Home() {
                   href="https://github.com/delta-orchid/gridbeat-mcp"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-slate-400 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1 whitespace-nowrap text-slate-300 hover:text-white transition-colors"
                 >
                   gridbeat-mcp{" "}
                   <ArrowTopRightOnSquareIcon className="w-3.5 h-3.5" />
@@ -316,7 +316,7 @@ export default function Home() {
                   href="https://github.com/delta-orchid/time-circle-mcp"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-slate-400 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1 whitespace-nowrap text-slate-300 hover:text-white transition-colors"
                 >
                   time-circle-mcp{" "}
                   <ArrowTopRightOnSquareIcon className="w-3.5 h-3.5" />

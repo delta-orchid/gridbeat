@@ -65,10 +65,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body
-        className={`${spaceGrotesk.variable} ${geistSans.variable} ${jetbrainsMono.variable} min-h-screen bg-[var(--background)] text-[var(--foreground)] font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-100`}
-      >
+    <html
+      lang="en"
+      className={`dark ${spaceGrotesk.variable} ${geistSans.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="min-h-screen bg-[var(--background)] text-[var(--foreground)] font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
         <PreferencesProvider>
           <Menu />
           <main className="pt-16 hidden md:block">{children}</main>
