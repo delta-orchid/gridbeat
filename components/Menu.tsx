@@ -39,7 +39,7 @@ const CONSTANTS = {
       subtitle: "Your saved chord library",
     },
   ],
-  TRAINER_LINKS: [
+  TOOL_LINKS: [
     {
       href: "/time-circle",
       label: "Time Circle",
@@ -49,6 +49,11 @@ const CONSTANTS = {
       href: "/pento-beat",
       label: "Pento Beat",
       subtitle: "Rhythm & pentatonic trainer",
+    },
+    {
+      href: "/loop-bro",
+      label: "Loop Bro",
+      subtitle: "Hands-free Ableton Live looper",
     },
   ],
   DIRECT_LINKS: [
@@ -236,7 +241,7 @@ export function Menu() {
     const isPracticeActive = CONSTANTS.PRACTICE_LINKS.some(
       (t) => t.href === currentPath,
     );
-    const isTrainersActive = CONSTANTS.TRAINER_LINKS.some(
+    const isToolsActive = CONSTANTS.TOOL_LINKS.some(
       (t) => t.href === currentPath,
     );
 
@@ -299,25 +304,25 @@ export function Menu() {
           </AnimatePresence>
         </div>
 
-        {/* Trainers Dropdown */}
+        {/* Tools Dropdown */}
         <div className="relative">
           <button
-            onClick={() => toggleDropdown("trainers")}
+            onClick={() => toggleDropdown("tools")}
             className={`relative px-3.5 py-1.5 text-sm font-sans rounded-lg transition-colors duration-150 flex items-center gap-1.5 cursor-pointer ${
-              isTrainersActive || openDropdown === "trainers"
+              isToolsActive || openDropdown === "tools"
                 ? "bg-white/[0.08] border border-white/[0.1] text-white font-medium"
                 : "border border-transparent text-slate-400 hover:text-white hover:bg-white/[0.04]"
             }`}
           >
-            <span>Trainers</span>
+            <span>Tools</span>
             <ChevronDownIcon
               className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                openDropdown === "trainers" ? "rotate-180 text-cyan-300" : ""
+                openDropdown === "tools" ? "rotate-180 text-cyan-300" : ""
               }`}
             />
           </button>
           <AnimatePresence>
-            {openDropdown === "trainers" && (
+            {openDropdown === "tools" && (
               <motion.div
                 initial={{ opacity: 0, y: 6, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -325,8 +330,8 @@ export function Menu() {
                 transition={{ duration: 0.14, ease: "easeOut" }}
                 className="absolute left-0 mt-2 py-1.5 w-60 bg-[#131a24]/95 backdrop-blur-xl rounded-xl shadow-2xl shadow-black/60 border border-white/[0.1] z-50 overflow-hidden"
               >
-                <DropdownSectionHeader>Interactive Trainers</DropdownSectionHeader>
-                {CONSTANTS.TRAINER_LINKS.map(({ href, label, subtitle }) => {
+                <DropdownSectionHeader>Music Tools</DropdownSectionHeader>
+                {CONSTANTS.TOOL_LINKS.map(({ href, label, subtitle }) => {
                   const isSelected = currentPath === href;
                   return (
                     <Link
