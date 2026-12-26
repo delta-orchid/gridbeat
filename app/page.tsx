@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { NOTES } from "@/constants";
-import { NoteText } from "@/components/NoteText";
+import PlayableNoteStrip from "@/components/PlayableNoteStrip";
 import {
   ArrowRightIcon,
   ArrowTopRightOnSquareIcon,
@@ -137,23 +136,8 @@ export default function Home() {
             </Link>
           </div>
 
-          {/* Chromatic 12-note hardware strip preview */}
-          <div className="inline-flex flex-wrap items-center justify-center gap-1.5 p-2.5 rounded-2xl bg-[#0b0f16]/90 border border-white/[0.08] shadow-2xl shadow-black/50 backdrop-blur-sm">
-            {NOTES.map((note) => (
-              <Link
-                key={note.name}
-                href="/basics"
-                title={`Explore ${note.name}`}
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center gb-data text-xs font-semibold border border-black/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_2px_4px_rgba(0,0,0,0.45)] transition-transform duration-150 hover:-translate-y-0.5 hover:scale-105 select-none"
-                style={{
-                  backgroundColor: note.color,
-                  color: note.textColor,
-                }}
-              >
-                <NoteText note={note.name} />
-              </Link>
-            ))}
-          </div>
+          {/* Playable chromatic 12-note hardware strip */}
+          <PlayableNoteStrip />
         </header>
 
         {/* 01 · Practice */}
