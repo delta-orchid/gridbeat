@@ -21,10 +21,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title:
-    "GridBeat by Leonid Medovyy - Open Source Chord & Scale Visualizer for Musicians",
+  title: "GridBeat — Interactive Tools to Learn & Practice Music Faster",
   description:
-    "Learn, visualize, and master musical chords with GridBeat's interactive scales tool and chord calculators. Perfect for guitarists, pianists, and grid musicians. Save and organize your favorite chords easily with our free music tool.",
+    "Learn music better and faster with GridBeat's open-source suite: master theory with interactive grid tools and Time Circle, practice daily with chords, scales, and Pento Beat, and accelerate your progress with AI-powered Music MCPs.",
   icons: {
     icon: [
       {

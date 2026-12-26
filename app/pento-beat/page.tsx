@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Pento Beat - Pentatonic Rhythm & Gesture Trainer | GridBeat",
+  title: "Pento Beat — Rhythm & Pentatonic Practice Trainer | GridBeat",
   description:
-    "Master rhythm, internalize scales, and train your ear through multimodal computer vision hand tracking and procedural audio with Pento Beat.",
+    "Practice rhythm, lock into the pocket, and internalize pentatonic scales with Pento Beat—GridBeat's webcam hand-tracking and procedural audio practice trainer.",
   alternates: {
     canonical: "https://www.gridbeat.wiki/pento-beat",
   },
@@ -21,7 +21,7 @@ export default function PentoBeatPage() {
               headingLevel="h1"
             >
               <p className="text-base sm:text-lg mb-3 sm:mb-4 font-sans">
-                <strong>Pento Beat</strong> is an interactive rhythm and scale trainer that reimagines music fundamentals as an intuitive, full-body flow state. By fusing real-time <strong>MediaPipe hand landmark computer vision</strong> with a zero-sample <strong>Tone.js procedural audio engine</strong>, Pento Beat lets you conduct continuous, quantized piano riffs over an infectious 4-on-the-floor groove using only your hands.
+                Part of GridBeat&apos;s <strong>Trainers</strong> suite, <strong>Pento Beat</strong> is an interactive rhythm and scale trainer that reimagines daily music practice as an intuitive, full-body flow state. By fusing real-time <strong>MediaPipe hand landmark computer vision</strong> with a zero-sample <strong>Tone.js procedural audio engine</strong>, Pento Beat lets you conduct continuous, quantized piano riffs over an infectious 4-on-the-floor groove using only your hands.
               </p>
               <p className="text-base sm:text-lg mb-3 sm:mb-4 font-sans">
                 Hold up <strong>1 to 5 fingers</strong> in front of your webcam to control diatonic pentatonic scale degrees. Change gestures on the beat to lock into the pocket, sharpen your internal clock, and internalize scale intervals—<strong>without touching an instrument or memorizing abstract theory.</strong>

@@ -2,7 +2,7 @@
 
 # 🎵 GridBeat
 
-**The Ultimate Interactive Chord & Scale Visualizer for Modern Musicians, Producers, and Songwriters**
+**Interactive Open-Source Tools to Learn Music Faster, Master Theory, Practice Daily, and Accelerate with AI**
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-gridbeat.wiki-blue?style=for-the-badge&logo=google-chrome&logoColor=white)](https://www.gridbeat.wiki/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE.txt)
@@ -15,7 +15,7 @@
 
 ### 🚀 **[Try GridBeat Live at gridbeat.wiki →](https://www.gridbeat.wiki/)**
 
-*Visualize chords and scales across Piano, Guitar, Ukulele, and Grid Controllers simultaneously in real time.*
+*Master music theory (grid tools & Time Circle), practice daily (chords, scales & Pento Beat), and get better faster with AI-powered Music MCPs.*
 
 </div>
 
@@ -23,9 +23,11 @@
 
 ## ✨ Why GridBeat?
 
-Learning music theory shouldn't feel like decoding hieroglyphics. Whether you're producing beats on a **Novation Launchpad**, laying down chords on a **piano**, or translating shapes to a **guitar or ukulele fretboard**, **GridBeat** bridges the gap.
+Learning music shouldn't feel like decoding hieroglyphics. **GridBeat** is an open-source music learning and practice suite built around three pillars:
 
-GridBeat makes music theory intuitive, visual, and immediately playable. It turns abstract chord formulas and scale modes into clear, interactive finger patterns across all your favorite instruments at once.
+1. **Master Theory** — Visual 12-note grid tools and **Time Circle** to see and hear how notes, intervals, and chord progressions work.
+2. **Daily Practice** — Multi-instrument **Chords**, **Scales**, **Favorites**, and **Pento Beat** (webcam hand-tracking rhythm trainer) to turn theory into muscle memory.
+3. **Learn Faster with AI** — Deterministic **Music MCPs** (`gridbeat-mcp` & `time-circle-mcp`) so AI assistants can generate accurate chord voicings, printable PDF practice sheets, and DAW-ready backing tracks without hallucinations.
 
 ---
 

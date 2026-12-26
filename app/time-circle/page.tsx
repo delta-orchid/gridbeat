@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Time Circle - Algorithmic Harmony & Dynamic Groove Generator | GridBeat",
+  title: "Time Circle — Visual Harmony & Theory Engine | GridBeat",
   description:
-    "Explore chord progressions, radial clockwork harmony visualization, procedural backing tracks, and multi-track MIDI export with Time Circle.",
+    "Master music theory and harmony with Time Circle: explore chord progressions on a radial clockwork wheel, hear procedural backing tracks, and export multi-track MIDI.",
   alternates: {
     canonical: "https://www.gridbeat.wiki/time-circle",
   },
@@ -21,7 +21,7 @@ export default function TimeCirclePage() {
               headingLevel="h1"
             >
               <p className="text-base sm:text-lg mb-3 sm:mb-4 font-sans">
-                <strong>Time Circle</strong> is a high-performance music theory exploration engine and dynamic backing track synthesizer engineered in pure Rust and running smoothly in modern browsers via WebAssembly (Wasm).
+                Part of GridBeat&apos;s <strong>Trainers</strong> suite, <strong>Time Circle</strong> is a high-performance music theory exploration engine and dynamic backing track synthesizer engineered in pure Rust and running smoothly in modern browsers via WebAssembly (Wasm).
               </p>
               <p className="text-base sm:text-lg mb-3 sm:mb-4 font-sans">
                 Designed to make harmony intuitive and visceral, it unifies circular progression visualization, algorithmic sound synthesis, multi-track accompaniment arranging, and AI agent interoperability through the Model Context Protocol (MCP).
