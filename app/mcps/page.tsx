@@ -13,10 +13,7 @@ export const metadata: Metadata = {
 
 export default function MCPsPage() {
   return (
-    <div className="mt-20">
-      <div className="mx-auto p-4">
-        <div className="flex justify-center">
-          <div className="w-full lg:w-7/12">
+    <div className="mx-auto max-w-4xl px-6 py-12">
             {/* Card 1: GridBeat MCP */}
             <ContentCard
               title="GridBeat MCP"
@@ -31,10 +28,10 @@ export default function MCPsPage() {
               </p>
               <ul className="list-disc list-inside text-base sm:text-lg space-y-2 font-sans mb-6">
                 <li>
-                  <strong>Deterministic Multi-Instrument Lookup:</strong> Through the <code className="text-sm bg-zinc-200 dark:bg-zinc-800 px-1.5 py-0.5 rounded font-mono">get_chord_shapes</code> tool, agents query exact note intervals, pitches, and active finger coordinates across 8×8 pad matrices (Novation Launchpad, Ableton Push in chromatic and scale-locked inKey modes), fretboards (Guitar, Ukulele), and piano keyboards.
+                  <strong>Deterministic Multi-Instrument Lookup:</strong> Through the <code className="text-sm bg-white/[0.06] border border-white/[0.08] text-cyan-200 px-1.5 py-0.5 rounded font-mono">get_chord_shapes</code> tool, agents query exact note intervals, pitches, and active finger coordinates across 8×8 pad matrices (Novation Launchpad, Ableton Push in chromatic and scale-locked inKey modes), fretboards (Guitar, Ukulele), and piano keyboards.
                 </li>
                 <li>
-                  <strong>Space-Maximized Vector PDF Engine:</strong> The <code className="text-sm bg-zinc-200 dark:bg-zinc-800 px-1.5 py-0.5 rounded font-mono">generate_chord_sheet_pdf</code> tool uses a dynamic 2D layout optimization algorithm that calculates the ideal grid dimensions per page, maximizing diagram sizes and eliminating wasted margins.
+                  <strong>Space-Maximized Vector PDF Engine:</strong> The <code className="text-sm bg-white/[0.06] border border-white/[0.08] text-cyan-200 px-1.5 py-0.5 rounded font-mono">generate_chord_sheet_pdf</code> tool uses a dynamic 2D layout optimization algorithm that calculates the ideal grid dimensions per page, maximizing diagram sizes and eliminating wasted margins.
                 </li>
                 <li>
                   <strong>Chord Deduplication &amp; Progression Headers:</strong> Repeated chords throughout song sections are automatically deduplicated into unique diagrams while the complete progression sequence remains clearly displayed in the header.
@@ -49,7 +46,7 @@ export default function MCPsPage() {
                   href="https://github.com/delta-orchid/gridbeat-mcp"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm sm:text-base transition-colors duration-200 shadow"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium text-sm sm:text-base transition-all duration-150 shadow-[0_0_24px_-6px_rgba(0,132,255,0.7)]"
                 >
                   <span>GridBeat MCP GitHub</span>
                   <svg
@@ -70,7 +67,7 @@ export default function MCPsPage() {
                   href="https://github.com/delta-orchid/gridbeat/blob/main/API.md"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-medium text-sm sm:text-base transition-colors duration-200"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-slate-200 hover:text-white font-medium text-sm sm:text-base transition-colors duration-150"
                 >
                   <span>Chord Shapes API Docs</span>
                   <svg
@@ -113,7 +110,7 @@ export default function MCPsPage() {
                   <strong>Multi-Track Virtual Rhythm Section:</strong> Arrange 10 keyboard and guitar comping instruments across 8 styles, upright and electric bass lines (walking bass, shuffle boogie, two-feel), and 9 drum kit grooves with variable swing feel (50% straight to 75% shuffle).
                 </li>
                 <li>
-                  <strong>Dual-Mode Visual Bridge &amp; Headless Operation:</strong> Runs in headless mode for fast background agent tasks or connects via WebSocket (<code className="text-sm bg-zinc-200 dark:bg-zinc-800 px-1 py-0.5 rounded font-mono">ws://127.0.0.1:3847</code>) to the live WebAssembly app for synchronized radial wheel display and low-latency audio playback.
+                  <strong>Dual-Mode Visual Bridge &amp; Headless Operation:</strong> Runs in headless mode for fast background agent tasks or connects via WebSocket (<code className="text-sm bg-white/[0.06] border border-white/[0.08] text-cyan-200 px-1 py-0.5 rounded font-mono">ws://127.0.0.1:3847</code>) to the live WebAssembly app for synchronized radial wheel display and low-latency audio playback.
                 </li>
                 <li>
                   <strong>Studio-Grade MIDI Export:</strong> Renders Standard MIDI Files (SMF Format 1) with dedicated Conductor, Harmony, Bass, and Drum tracks directly to disk for import into any DAW.
@@ -125,7 +122,7 @@ export default function MCPsPage() {
                   href="https://github.com/delta-orchid/time-circle-mcp"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm sm:text-base transition-colors duration-200 shadow"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium text-sm sm:text-base transition-all duration-150 shadow-[0_0_24px_-6px_rgba(0,132,255,0.7)]"
                 >
                   <span>Time Circle MCP GitHub</span>
                   <svg
@@ -144,7 +141,7 @@ export default function MCPsPage() {
                 </a>
                 <Link
                   href="/time-circle"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-medium text-sm sm:text-base transition-colors duration-200"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-slate-200 hover:text-white font-medium text-sm sm:text-base transition-colors duration-150"
                 >
                   <span>Learn About Time Circle →</span>
                 </Link>
@@ -152,7 +149,7 @@ export default function MCPsPage() {
                   href="https://time-circle.gridbeat.wiki/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-medium text-sm sm:text-base transition-colors duration-200"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-slate-200 hover:text-white font-medium text-sm sm:text-base transition-colors duration-150"
                 >
                   <span>Launch Time Circle Live ↗</span>
                 </a>
@@ -170,7 +167,7 @@ export default function MCPsPage() {
               </p>
               <ol className="list-decimal list-inside text-base sm:text-lg space-y-3 font-sans mb-6">
                 <li>
-                  <strong>Clone &amp; Build:</strong> Clone the repositories from GitHub and run <code className="text-sm bg-zinc-200 dark:bg-zinc-800 px-1.5 py-0.5 rounded font-mono">npm install &amp;&amp; npm run build</code> using Node.js 18 or higher.
+                  <strong>Clone &amp; Build:</strong> Clone the repositories from GitHub and run <code className="text-sm bg-white/[0.06] border border-white/[0.08] text-cyan-200 px-1.5 py-0.5 rounded font-mono">npm install &amp;&amp; npm run build</code> using Node.js 18 or higher.
                 </li>
                 <li>
                   <strong>Configure Your Client:</strong> Add the servers to your MCP configuration file in Claude Desktop, Cursor, Antigravity, or Windsurf pointing to the compiled distribution script over standard I/O (stdio). Detailed configuration examples for each platform are available in the respective repository READMEs.
@@ -189,7 +186,7 @@ export default function MCPsPage() {
                   href="https://github.com/delta-orchid/gridbeat-mcp"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-3 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-100 transition-colors duration-200 font-sans"
+                  className="flex items-center justify-between p-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] hover:border-cyan-400/30 text-slate-200 hover:text-white transition-colors duration-150 font-sans"
                 >
                   <span className="font-semibold text-sm sm:text-base">gridbeat-mcp</span>
                   <span className="text-xs text-zinc-400">GitHub ↗</span>
@@ -198,7 +195,7 @@ export default function MCPsPage() {
                   href="https://github.com/delta-orchid/time-circle-mcp"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-3 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-100 transition-colors duration-200 font-sans"
+                  className="flex items-center justify-between p-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] hover:border-cyan-400/30 text-slate-200 hover:text-white transition-colors duration-150 font-sans"
                 >
                   <span className="font-semibold text-sm sm:text-base">time-circle-mcp</span>
                   <span className="text-xs text-zinc-400">GitHub ↗</span>
@@ -207,7 +204,7 @@ export default function MCPsPage() {
                   href="https://github.com/delta-orchid/gridbeat"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-3 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-100 transition-colors duration-200 font-sans"
+                  className="flex items-center justify-between p-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] hover:border-cyan-400/30 text-slate-200 hover:text-white transition-colors duration-150 font-sans"
                 >
                   <span className="font-semibold text-sm sm:text-base">gridbeat (Web App)</span>
                   <span className="text-xs text-zinc-400">GitHub ↗</span>
@@ -216,16 +213,13 @@ export default function MCPsPage() {
                   href="https://github.com/delta-orchid/time-circle"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-3 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-100 transition-colors duration-200 font-sans"
+                  className="flex items-center justify-between p-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] hover:border-cyan-400/30 text-slate-200 hover:text-white transition-colors duration-150 font-sans"
                 >
                   <span className="font-semibold text-sm sm:text-base">time-circle (Engine)</span>
                   <span className="text-xs text-zinc-400">GitHub ↗</span>
                 </a>
               </div>
             </ContentCard>
-          </div>
-        </div>
-      </div>
     </div>
   );
 }

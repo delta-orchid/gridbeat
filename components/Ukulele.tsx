@@ -45,7 +45,7 @@ const UkuleleString: React.FC<UkuleleStringProps> = ({
   );
 
   return (
-    <div className="flex h-8 border-b border-gray-300">
+    <div className="flex h-8 border-b border-white/[0.1] last:border-b-0">
       {fretNotes.map((note, index) => {
         const highlight =
           pattern && rootNote !== undefined
@@ -56,10 +56,10 @@ const UkuleleString: React.FC<UkuleleStringProps> = ({
           <div
             key={index}
             className={`
-              flex items-center justify-center cursor-pointer
-              hover:saturate-[2.5] active:saturate-[3.0]
-              select-none
-              ${index === 0 ? "w-12 border-r border-gray-400" : "w-16 border-r border-gray-400"}
+              flex items-center justify-center cursor-pointer font-mono text-xs font-semibold
+              hover:saturate-[1.6] active:brightness-110 transition-all duration-100
+              select-none border-r border-white/[0.12] last:border-r-0
+              ${index === 0 ? "w-12 border-r-2 border-r-white/[0.25]" : "w-16"}
             `}
             style={{
               backgroundColor: note.color,
@@ -112,7 +112,6 @@ const Ukulele: React.FC<UkuleleProps> = ({
     }
   };
 
-  // Standard ukulele tuning with corresponding octaves
   const standardTuning = [
     { note: NOTES[7], octave: 4 }, // G
     { note: NOTES[0], octave: 4 }, // C
@@ -121,11 +120,13 @@ const Ukulele: React.FC<UkuleleProps> = ({
   ];
 
   return (
-    <div className="w-fit overflow-x-auto p-4">
-      <div className="border rounded">
+    <div className="w-fit max-w-full overflow-x-auto p-3 rounded-2xl bg-[#070a0f] border border-white/[0.09] shadow-inner shadow-black/70">
+      <div className="border border-white/[0.1] rounded-lg overflow-hidden">
         {/* Fret numbers */}
-        <div className="flex h-8 border-b border-gray-300">
-          <div className="w-12 flex items-center justify-center border-r border-gray-400"></div>
+        <div className="flex h-7 border-b border-white/[0.1] bg-[#0d1118] font-mono text-[11px]">
+          <div className="w-12 flex items-center justify-center border-r-2 border-white/[0.25] text-slate-500">
+            0
+          </div>
           {[...Array(preferences.ukuleleFrets)].map((_, index) => {
             const fretNumber = index + 1;
             const isBoldFret = [3, 5, 7, 10, 12].includes(fretNumber);
@@ -133,10 +134,11 @@ const Ukulele: React.FC<UkuleleProps> = ({
             return (
               <div
                 key={index}
-                className={`
-                  w-16 flex items-center justify-center border-r border-gray-400
-                  ${isBoldFret ? "bg-gray-500 text-white" : ""}
-                `}
+                className={`w-16 flex items-center justify-center border-r border-white/[0.08] last:border-r-0 ${
+                  isBoldFret
+                    ? "bg-cyan-500/15 text-cyan-300 font-semibold"
+                    : "text-slate-400"
+                }`}
               >
                 {fretNumber}
               </div>

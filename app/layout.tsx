@@ -60,13 +60,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} min-h-screen bg-[var(--background)] text-[var(--foreground)] font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-100`}
       >
         <PreferencesProvider>
           <Menu />
-          <main className="pt-14 hidden md:block">{children}</main>
+          <main className="pt-16 hidden md:block">{children}</main>
         </PreferencesProvider>
         <Analytics />
       </body>

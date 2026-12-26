@@ -26,7 +26,6 @@ const PianoKey: React.FC<PianoKeyProps> = ({
 }) => {
   const isBlack = !note.natural;
 
-  // Get highlight styling if pattern and rootNote are provided
   const highlight =
     pattern && rootNote !== undefined
       ? getNoteHighlight(note, pattern, rootNote)
@@ -35,13 +34,17 @@ const PianoKey: React.FC<PianoKeyProps> = ({
   return (
     <div
       className={`
-        ${isBlack ? "bg-black h-32 w-8 -mx-4 z-10 pl-1 pt-16" : `bg-white h-48 w-12 pl-5 pt-36 `}
-        relative border border-gray-800 font-mono cursor-pointer select-none hover:saturate-[2.5] active:saturate-[3.0]
+        ${
+          isBlack
+            ? "h-32 w-8 -mx-4 z-10 pl-1 pt-16 rounded-b-md shadow-[0_6px_12px_rgba(0,0,0,0.65)]"
+            : "h-48 w-12 pl-4 pt-36 rounded-b-md"
+        }
+        relative border border-black/50 font-mono text-xs font-semibold cursor-pointer select-none transition-all duration-100 hover:saturate-[1.5] active:translate-y-[1px]
       `}
       data-note={`${note.name}${octave}`}
       style={{
         background: isBlack
-          ? `linear-gradient(to bottom, black 0%, black 30%, ${note.color} 30%, ${note.color} 100%)`
+          ? `linear-gradient(to bottom, #0b0e14 0%, #0b0e14 30%, ${note.color} 30%, ${note.color} 100%)`
           : note.color,
         color: note.textColor,
         opacity: isBlack ? "" : highlight.opacity,
@@ -69,7 +72,6 @@ const PianoKeyboard: React.FC<PianoKeyboardProps> = ({
   const activeSynthType = propsSynthType ?? preferences.synthType;
   const { instrument, isLoading } = useInstrument(activeSynthType);
 
-  // Early return if piano is not in visible instruments
   if (!preferences.visibleInstruments.includes("piano")) {
     return null;
   }
@@ -98,7 +100,6 @@ const PianoKeyboard: React.FC<PianoKeyboardProps> = ({
       });
     }
 
-    // Add the final C key for the last octave
     keys.push({ note: NOTES[0], octave: octaves });
 
     return keys;
@@ -107,8 +108,8 @@ const PianoKeyboard: React.FC<PianoKeyboardProps> = ({
   const keys = createKeys();
 
   return (
-    <div className="overflow-x-auto m-1">
-      <div className="flex relative min-w-fit">
+    <div className="inline-block max-w-full overflow-x-auto p-2.5 rounded-2xl bg-[#070a0f] border border-white/[0.09] shadow-inner shadow-black/70">
+      <div className="flex relative min-w-fit rounded-lg overflow-hidden">
         {keys.map((key, index) => (
           <PianoKey
             key={index}

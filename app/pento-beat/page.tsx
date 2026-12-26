@@ -13,10 +13,7 @@ export const metadata: Metadata = {
 
 export default function PentoBeatPage() {
   return (
-    <div className="mt-20">
-      <div className="mx-auto p-4">
-        <div className="flex justify-center">
-          <div className="w-full lg:w-7/12">
+    <div className="mx-auto max-w-4xl px-6 py-12">
             {/* Card 1: What is Pento Beat */}
             <ContentCard
               title="Pento Beat"
@@ -31,7 +28,7 @@ export default function PentoBeatPage() {
               </p>
               <ul className="list-disc list-inside text-base sm:text-lg space-y-1 sm:space-y-2 font-sans mb-6">
                 <li>
-                  <strong>Webcam Gesture Tracking:</strong> High-precision 21-point hand landmark detection running entirely in your browser via <code className="text-sm bg-zinc-200 dark:bg-zinc-800 px-1 py-0.5 rounded">@mediapipe/tasks-vision</code>.
+                  <strong>Webcam Gesture Tracking:</strong> High-precision 21-point hand landmark detection running entirely in your browser via <code className="text-sm bg-white/[0.06] border border-white/[0.08] text-cyan-200 px-1 py-0.5 rounded">@mediapipe/tasks-vision</code>.
                 </li>
                 <li>
                   <strong>Zero-Dissonance Pentatonic Voicings:</strong> Seamlessly switch between Major, Minor, and Egyptian Pentatonic scales in any key.
@@ -43,7 +40,7 @@ export default function PentoBeatPage() {
                   <strong>Gamified Timing Evaluator:</strong> Real-time millisecond accuracy feedback with streak multipliers, early/late visual cues, and adaptive BPM-based thresholds.
                 </li>
                 <li>
-                  <strong>Dual Input Modality:</strong> Smooth fallback to number keys <code className="text-sm bg-zinc-200 dark:bg-zinc-800 px-1 py-0.5 rounded">1</code>–<code className="text-sm bg-zinc-200 dark:bg-zinc-800 px-1 py-0.5 rounded">5</code> or interactive pads for silent or camera-free environments.
+                  <strong>Dual Input Modality:</strong> Smooth fallback to number keys <code className="text-sm bg-white/[0.06] border border-white/[0.08] text-cyan-200 px-1 py-0.5 rounded">1</code>–<code className="text-sm bg-white/[0.06] border border-white/[0.08] text-cyan-200 px-1 py-0.5 rounded">5</code> or interactive pads for silent or camera-free environments.
                 </li>
               </ul>
 
@@ -52,7 +49,7 @@ export default function PentoBeatPage() {
                   href="https://pentobeat.gridbeat.wiki/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm sm:text-base transition-colors duration-200 shadow"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium text-sm sm:text-base transition-all duration-150 shadow-[0_0_24px_-6px_rgba(0,132,255,0.7)]"
                 >
                   <span>Launch Pento Beat Live</span>
                   <svg
@@ -73,7 +70,7 @@ export default function PentoBeatPage() {
                   href="https://github.com/delta-orchid/pento-beat"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-medium text-sm sm:text-base transition-colors duration-200"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-slate-200 hover:text-white font-medium text-sm sm:text-base transition-colors duration-150"
                 >
                   <span>Pento Beat GitHub</span>
                   <svg
@@ -92,7 +89,7 @@ export default function PentoBeatPage() {
                 </a>
                 <Link
                   href="/time-circle"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-medium text-sm sm:text-base transition-colors duration-200"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-slate-200 hover:text-white font-medium text-sm sm:text-base transition-colors duration-150"
                 >
                   <span>Explore Time Circle →</span>
                 </Link>
@@ -120,7 +117,7 @@ export default function PentoBeatPage() {
                 </li>
               </ul>
 
-              <h3 className="text-lg sm:text-xl font-bold font-mono mb-2 text-zinc-900 dark:text-zinc-100">
+              <h3 className="text-lg sm:text-xl font-bold font-mono mb-2 text-white">
                 How to Play:
               </h3>
               <ol className="list-decimal list-inside text-base sm:text-lg space-y-2 font-sans mb-4">
@@ -131,7 +128,7 @@ export default function PentoBeatPage() {
                   <strong>Choose Key &amp; Scale:</strong> Select your root note and pentatonic flavor (Major, Minor, or Egyptian).
                 </li>
                 <li>
-                  <strong>Activate Camera or Keyboard:</strong> Allow webcam access or use keys <code className="text-sm bg-zinc-200 dark:bg-zinc-800 px-1 py-0.5 rounded">1</code>–<code className="text-sm bg-zinc-200 dark:bg-zinc-800 px-1 py-0.5 rounded">5</code>.
+                  <strong>Activate Camera or Keyboard:</strong> Allow webcam access or use keys <code className="text-sm bg-white/[0.06] border border-white/[0.08] text-cyan-200 px-1 py-0.5 rounded">1</code>–<code className="text-sm bg-white/[0.06] border border-white/[0.08] text-cyan-200 px-1 py-0.5 rounded">5</code>.
                 </li>
                 <li>
                   <strong>Hold Up Fingers:</strong>
@@ -167,7 +164,7 @@ export default function PentoBeatPage() {
                   <strong>Temporal Gesture Debouncing:</strong> Circular landmark velocity tracking and state confirmation across frames prevent jitter and false finger-count triggers.
                 </li>
                 <li>
-                  <strong>Predictive Latency Compensation:</strong> Compensates for camera pipeline latency (~40 ms) against high-resolution Web Audio clocks (<code className="text-sm bg-zinc-200 dark:bg-zinc-800 px-1 py-0.5 rounded font-mono">Tone.Transport.seconds</code>) for studio-grade timing evaluation.
+                  <strong>Predictive Latency Compensation:</strong> Compensates for camera pipeline latency (~40 ms) against high-resolution Web Audio clocks (<code className="text-sm bg-white/[0.06] border border-white/[0.08] text-cyan-200 px-1 py-0.5 rounded font-mono">Tone.Transport.seconds</code>) for studio-grade timing evaluation.
                 </li>
                 <li>
                   <strong>Open Source Repository:</strong> Explore the source code, run tests with Vitest, or contribute on GitHub.
@@ -178,7 +175,7 @@ export default function PentoBeatPage() {
                   href="https://github.com/delta-orchid/pento-beat"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-700 dark:text-blue-400 underline font-semibold text-base sm:text-lg"
+                  className="text-cyan-400 hover:text-cyan-300 underline decoration-cyan-400/30 underline-offset-4 transition-colors font-semibold text-base sm:text-lg"
                 >
                   delta-orchid/pento-beat on GitHub ↗
                 </a>
@@ -186,15 +183,12 @@ export default function PentoBeatPage() {
                   href="https://pentobeat.gridbeat.wiki/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-700 dark:text-blue-400 underline font-semibold text-base sm:text-lg"
+                  className="text-cyan-400 hover:text-cyan-300 underline decoration-cyan-400/30 underline-offset-4 transition-colors font-semibold text-base sm:text-lg"
                 >
                   pentobeat.gridbeat.wiki ↗
                 </a>
               </div>
             </ContentCard>
-          </div>
-        </div>
-      </div>
     </div>
   );
 }

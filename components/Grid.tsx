@@ -43,9 +43,8 @@ const Grid: React.FC<GridProps> = ({
   const activeSynthType = propsSynthType ?? preferences.synthType;
   const { instrument, isLoading } = useInstrument(activeSynthType);
 
-  // Preload piano samples when component mounts
   useEffect(() => {
-    PianoSamplerSingleton.getInstance(); // Start loading immediately
+    PianoSamplerSingleton.getInstance();
   }, []);
 
   const playNote = async (cell: GridCell) => {
@@ -61,11 +60,9 @@ const Grid: React.FC<GridProps> = ({
     return <LoadingSpinner />;
   }
 
-  // Use props.visible if provided, otherwise check preferences for this controller
   const isVisible =
     props?.visible ?? preferences.visibleInstruments.includes(controller);
 
-  // Early return if grid should not be visible
   if (!isVisible) {
     return null;
   }
@@ -85,38 +82,41 @@ const Grid: React.FC<GridProps> = ({
   const headerLabel = controller === "push" ? "Push" : "Launchpad";
 
   return (
-    <div>
+    <div className="inline-flex flex-col">
       {showHeader && (
-        <div className="font-mono text-xs text-zinc-400 mb-1 mx-1">
+        <div className="font-mono text-[10px] uppercase tracking-widest text-slate-400 mb-1.5 ml-1">
           {headerLabel}
         </div>
       )}
-      {[...grid].reverse().map((row, rowIndex) => (
-        <div key={rowIndex} className="flex">
-          {row.map((cell, columnIndex) => {
-            const highlight =
-              pattern && rootNote !== undefined
-                ? getNoteHighlight(cell.note, pattern, rootNote)
-                : { opacity: 1 };
+      <div className="inline-flex flex-col gap-1.5 p-3 rounded-2xl bg-[#070a0f] border border-white/[0.09] shadow-inner shadow-black/70">
+        {[...grid].reverse().map((row, rowIndex) => (
+          <div key={rowIndex} className="flex gap-1.5">
+            {row.map((cell, columnIndex) => {
+              const highlight =
+                pattern && rootNote !== undefined
+                  ? getNoteHighlight(cell.note, pattern, rootNote)
+                  : { opacity: 1 };
 
-            return (
-              <div
-                key={`${rowIndex}-${columnIndex}`}
-                className="w-12 h-12 flex items-center justify-center m-1 rounded border-2 border-gray-800 dark:border-gray-200 cursor-pointer hover:saturate-[2.5] active:saturate-[3.0] select-none"
-                style={{
-                  backgroundColor: cell.note.color,
-                  color: cell.note.textColor,
-                  opacity: highlight.opacity,
-                  filter: highlight.filter,
-                }}
-                onClick={() => playNote(cell)}
-              >
-                {cell.note.name}
-              </div>
-            );
-          })}
-        </div>
-      ))}
+              return (
+                <button
+                  type="button"
+                  key={`${rowIndex}-${columnIndex}`}
+                  className="w-12 h-12 flex items-center justify-center rounded-lg border border-black/30 font-mono text-xs font-semibold cursor-pointer shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_2px_4px_rgba(0,0,0,0.45)] transition-transform duration-100 hover:scale-[1.04] hover:saturate-[1.5] active:scale-[0.95] select-none"
+                  style={{
+                    backgroundColor: cell.note.color,
+                    color: cell.note.textColor,
+                    opacity: highlight.opacity,
+                    filter: highlight.filter,
+                  }}
+                  onClick={() => playNote(cell)}
+                >
+                  {cell.note.name}
+                </button>
+              );
+            })}
+          </div>
+        ))}
+      </div>
     </div>
   );
 };

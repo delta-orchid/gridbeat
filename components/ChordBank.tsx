@@ -23,17 +23,14 @@ const ChordBank: React.FC = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      // Check if we're at the bottom of the page
       if (
         window.innerHeight + Math.round(window.scrollY) >=
-        document.documentElement.scrollHeight - 70 // Adding a small buffer
+        document.documentElement.scrollHeight - 70
       ) {
-        // When at the bottom, set the last note as visible
         setVisibleChordNote(NOTES[NOTES.length - 1].name);
         return;
       }
 
-      // Regular intersection observer logic for other cases
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
@@ -44,7 +41,7 @@ const ChordBank: React.FC = () => {
           });
         },
         {
-          rootMargin: "-120px 0px -80% 0px",
+          rootMargin: "-140px 0px -75% 0px",
           threshold: 0,
         },
       );
@@ -57,12 +54,8 @@ const ChordBank: React.FC = () => {
       return () => observer.disconnect();
     };
 
-    // Initial setup
     handleScroll();
-
-    // Add scroll event listener
     window.addEventListener("scroll", handleScroll);
-
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
@@ -75,7 +68,7 @@ const ChordBank: React.FC = () => {
   const scrollToNote = (noteName: string) => {
     const element = document.getElementById(`chord-${noteName}`);
     if (element) {
-      const headerHeight = 180;
+      const headerHeight = 190;
       const elementPosition = element.getBoundingClientRect().top;
       const offsetPosition =
         elementPosition + window.pageYOffset - headerHeight;
@@ -91,26 +84,28 @@ const ChordBank: React.FC = () => {
 
   return (
     <>
-      <div className="fixed top-[72px] left-0 right-0 bg-zinc-800 border-b border-zinc-800 z-40">
-        <div className="p-3 font-mono">
+      <div className="fixed top-16 left-0 right-0 bg-[#090d14]/85 backdrop-blur-xl border-b border-white/[0.08] z-40">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 py-3 flex flex-col gap-2">
           <ChordList
             chords={CHORDS}
             onSelectChord={handleSelectChord}
             selectedChordName={selectedChord.name}
           />
-          <div className="mt-2 flex space-x-2">
-            {NOTES.map((note) => (
-              <ChordButton
-                key={note.name}
-                name={note.name}
-                onClick={() => scrollToNote(note.name)}
-                isActive={visibleChordNote === note.name}
-              />
-            ))}
+          <div className="overflow-x-auto pb-0.5">
+            <div className="flex items-center gap-1.5 min-w-fit">
+              {NOTES.map((note) => (
+                <ChordButton
+                  key={note.name}
+                  name={note.name}
+                  onClick={() => scrollToNote(note.name)}
+                  isActive={visibleChordNote === note.name}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </div>
-      <div className="mt-36">
+      <div className="pt-28 pb-16">
         <ChordDetail chord={selectedChord} />
       </div>
     </>

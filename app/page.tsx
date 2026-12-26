@@ -1,132 +1,170 @@
-import ContentCard from "@/components/ContentCard";
-import type {Metadata} from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
+import { NOTES } from "@/constants";
+import {
+  ArrowRightIcon,
+  ArrowTopRightOnSquareIcon,
+  ClockIcon,
+  CpuChipIcon,
+  HandRaisedIcon,
+  MusicalNoteIcon,
+  SparklesIcon,
+  Squares2X2Icon,
+} from "@heroicons/react/24/outline";
 
 export const metadata: Metadata = {
   alternates: {
     canonical: "https://www.gridbeat.wiki",
   },
-}
+};
 
 export default function Home() {
   return (
-    <div className="mt-20">
-      <div className="mx-auto p-4">
-        <div className="flex justify-center">
-          <div className="w-full lg:w-7/12">
-            <ContentCard
-              title="The Truth About Music"
-              emoji="🎵"
-              headingLevel="h1"
-            >
-              <p className="text-base sm:text-lg mb-3 sm:mb-4 font-sans">
-                Have you ever wondered why music speaks to everyone, no matter
-                their background? Music {"isn't"} just something we listen to.
-                {"It's"} part of who we are. Here are some truths about music:
-              </p>
-              <ul className="list-disc list-inside text-base sm:text-lg space-y-1 sm:space-y-2 font-sans">
-                <li>
-                  We are all born knowing how to tap our feet, sing and enjoy
-                  music.
-                </li>
-                <li>
-                  Just like the human language, music is an{" "}
-                  <a
-                    href="https://www.amazon.com/Language-Instinct-How-Mind-Creates/dp/1491514981"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-700 dark:text-blue-400 underline"
-                  >
-                    Instinct
-                  </a>
-                  .
-                </li>
-                <li>
-                  Music both unifies and equalizes people, breaking down
-                  barriers that separate us.
-                </li>
-                <li>
-                  Music is a language of feeling, and through it, people get to
-                  know the real us.
-                </li>
-                <li>
-                  <strong>Anyone can learn how to play music</strong>,
-                  regardless of age, creed or gender.
-                </li>
-                <li>
-                  Learning music is simpler than it seems. Just start and give
-                  yourself the space to grow.
-                </li>
-                <li>
-                  Music is a marathon, not a sprint. Slow down and enjoy the
-                  journey.
-                </li>
-              </ul>
-            </ContentCard>
+    <div className="relative min-h-[calc(100vh-4rem)] overflow-x-clip pb-24">
+      {/* Ambient background glow + subtle dot-grid */}
+      <div className="pointer-events-none absolute inset-0 gb-grid-bg [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" />
+      <div className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 h-[420px] w-[720px] rounded-full bg-gradient-to-tr from-cyan-500/18 via-blue-600/15 to-violet-600/18 blur-3xl" />
 
-            <ContentCard
-              title="Start With Electronic Music"
-              emoji="💾"
-              headingLevel="h2"
-            >
-              <p className="text-base sm:text-lg mb-3 sm:mb-4 font-sans">
-                Ready to create your own beats and explore endless
-                possibilities? Electronic music is a great way to get started on
-                your musical journey. {"Here's"} why:
-              </p>
-              <ul className="list-disc list-inside text-base sm:text-lg space-y-1 sm:space-y-2 font-sans">
-                <li>
-                  Start making music right away while you develop rhythm and
-                  timing.
-                </li>
-                <li>
-                  <strong>Simplify learning</strong> by separating music theory
-                  from learning how to play an instrument.
-                </li>
-                <li>
-                  Learn one instrument, and {"you'll"} have access to hundreds
-                  of others.
-                </li>
-                <li>Learn live looping and become a one-person orchestra.</li>
-                <li>
-                  Use filters and special effects to craft your own unique
-                  sounds.
-                </li>
-                <li>Produce your own music and share it with the world.</li>
-                <li>
-                  Music is music. Your skills in electronic music will enhance
-                  your ability to play traditional instruments.
-                </li>
-              </ul>
-            </ContentCard>
+      <div className="relative mx-auto max-w-6xl px-6 pt-16 md:pt-20">
+        {/* Hero */}
+        <section className="text-center max-w-3xl mx-auto">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.04] px-3.5 py-1.5 text-xs font-mono text-cyan-300 mb-6 backdrop-blur-sm">
+            <SparklesIcon className="w-3.5 h-3.5" />
+            <span>Open-Source Chord &amp; Scale Visualizer</span>
+          </div>
 
-            <ContentCard
-              title="Use Grid Controllers"
-              emoji="🛠️"
-              headingLevel="h2"
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-white leading-[1.08] mb-5">
+            See music on{" "}
+            <span className="gb-accent-text">every grid.</span>
+          </h1>
+
+          <p className="text-base sm:text-lg text-slate-400 leading-relaxed max-w-2xl mx-auto mb-8">
+            Visualize chords, scales, and finger patterns across Launchpad,
+            Ableton Push, piano, guitar, and ukulele—with real-time Web Audio
+            synthesis right in your browser.
+          </p>
+
+          <div className="flex flex-wrap items-center justify-center gap-3 mb-12">
+            <Link
+              href="/chords"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium transition-all shadow-[0_0_28px_-6px_rgba(0,132,255,0.8)] hover:shadow-[0_0_32px_-4px_rgba(0,240,255,0.7)]"
             >
-              <p className="text-base sm:text-lg mb-3 sm:mb-4 font-sans">
-                If {"you're"} new to music production, grid controllers are a
-                game changer. Imagine creating music by simply pressing buttons.
+              <span>Explore Chord Bank</span>
+              <ArrowRightIcon className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/scales"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-slate-200 hover:text-white text-sm font-medium transition-colors"
+            >
+              <span>Browse Scales</span>
+            </Link>
+            <Link
+              href="/notes"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-transparent hover:bg-white/[0.05] border border-white/[0.08] text-slate-300 hover:text-white text-sm font-medium transition-colors"
+            >
+              <span>Learn Notes</span>
+            </Link>
+          </div>
+
+          {/* Chromatic 12-note hardware strip preview */}
+          <div className="inline-flex flex-wrap items-center justify-center gap-1.5 p-2.5 rounded-2xl bg-[#0b0f16]/90 border border-white/[0.08] shadow-2xl shadow-black/50 backdrop-blur-sm">
+            {NOTES.map((note) => (
+              <Link
+                key={note.name}
+                href="/notes"
+                title={`Explore ${note.name}`}
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center font-mono text-xs font-semibold border border-black/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_2px_4px_rgba(0,0,0,0.45)] transition-transform duration-150 hover:-translate-y-0.5 hover:scale-105 select-none"
+                style={{
+                  backgroundColor: note.color,
+                  color: note.textColor,
+                }}
+              >
+                {note.name}
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* Philosophy Bento Grid */}
+        <section className="mt-20">
+          <div className="flex items-end justify-between mb-6">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-widest text-cyan-400 mb-1.5">
+                Why GridBeat
               </p>
-              <p className="text-base sm:text-lg mb-3 sm:mb-4 font-sans">
-                {"That's"} the power of a grid controller like the Novation
-                Launchpad. {"It's"} as easy as tapping a button to trigger
-                different sounds, making it a perfect tool for beginners.{" "}
-                {"Here's"} why:
+              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+                Built for intuition, not memorization
+              </h2>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <article className="relative rounded-2xl bg-[#0d1118]/90 border border-white/[0.08] p-7 hover:border-white/[0.16] transition-colors overflow-hidden">
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/25 to-transparent" />
+              <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/12 border border-cyan-400/20 text-cyan-300 mb-5">
+                <MusicalNoteIcon className="w-5 h-5" />
+              </div>
+              <h3 className="text-lg font-semibold text-white mb-2.5">
+                The Truth About Music
+              </h3>
+              <p className="text-sm text-slate-400 mb-4 leading-relaxed">
+                Just like human language, music is an{" "}
+                <a
+                  href="https://www.amazon.com/Language-Instinct-How-Mind-Creates/dp/1491514981"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-cyan-400 hover:text-cyan-300 underline decoration-cyan-400/30 underline-offset-4"
+                >
+                  instinct
+                </a>
+                . Anyone can learn to play, regardless of age or background.
               </p>
-              <ul className="list-disc list-inside text-base sm:text-lg space-y-1 sm:space-y-2 font-sans">
+              <ul className="space-y-2 text-sm text-slate-300 list-disc list-inside marker:text-cyan-400/70">
+                <li>Music unifies and equalizes people everywhere.</li>
+                <li>Learning is simpler than it seems—just start.</li>
+                <li>Treat it as a marathon, not a sprint.</li>
+              </ul>
+            </article>
+
+            <article className="relative rounded-2xl bg-[#0d1118]/90 border border-white/[0.08] p-7 hover:border-white/[0.16] transition-colors overflow-hidden">
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-400/25 to-transparent" />
+              <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/12 border border-blue-400/20 text-blue-300 mb-5">
+                <SparklesIcon className="w-5 h-5" />
+              </div>
+              <h3 className="text-lg font-semibold text-white mb-2.5">
+                Start With Electronic Music
+              </h3>
+              <p className="text-sm text-slate-400 mb-4 leading-relaxed">
+                Separate music theory from mechanical instrument hurdles so you
+                can make music right away.
+              </p>
+              <ul className="space-y-2 text-sm text-slate-300 list-disc list-inside marker:text-blue-400/70">
+                <li>Learn one layout, play hundreds of instruments.</li>
+                <li>Build rhythm, looping, and sound design skills fast.</li>
+                <li>Transfer theory directly to guitar and piano.</li>
+              </ul>
+            </article>
+
+            <article className="relative rounded-2xl bg-[#0d1118]/90 border border-white/[0.08] p-7 hover:border-white/[0.16] transition-colors overflow-hidden">
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-400/25 to-transparent" />
+              <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-violet-500/12 border border-violet-400/20 text-violet-300 mb-5">
+                <Squares2X2Icon className="w-5 h-5" />
+              </div>
+              <h3 className="text-lg font-semibold text-white mb-2.5">
+                Use Grid Controllers
+              </h3>
+              <p className="text-sm text-slate-400 mb-4 leading-relaxed">
+                Isomorphic pads like the Novation Launchpad turn chords into
+                repeatable geometric shapes.
+              </p>
+              <ul className="space-y-2 text-sm text-slate-300 list-disc list-inside marker:text-violet-400/70">
                 <li>
-                  Launchpads are similar to computer keyboards, making them an
-                  ideal choice for those that already know how to type.
-                </li>
-                <li>
-                  <strong>They are affordable</strong> with prices ranging from{" "}
+                  Affordable from{" "}
                   <a
                     href="https://us.novationmusic.com/products/launchpad-mini-mk3"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-700 dark:text-blue-400 underline"
+                    className="text-cyan-400 hover:text-cyan-300 underline decoration-cyan-400/30 underline-offset-4"
                   >
                     $99
                   </a>{" "}
@@ -135,165 +173,157 @@ export default function Home() {
                     href="https://us.novationmusic.com/products/launchpad-pro-mk3"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-700 dark:text-blue-400 underline"
+                    className="text-cyan-400 hover:text-cyan-300 underline decoration-cyan-400/30 underline-offset-4"
                   >
                     $299
                   </a>{" "}
-                  for new models. Used and refurbished units are much cheaper.
+                  new.
                 </li>
-                <li>
-                  They are multi-purpose. You can play piano, viola and lay down
-                  the drum track with a single controller.
-                </li>
-                <li>
-                  They will grow with you. As you get better at music you can
-                  expand your setup and add more launchpads to your arsenal.
-                </li>
+                <li>Familiar grid layout if you already type.</li>
+                <li>Play keys, strings, and drums on one surface.</li>
               </ul>
-            </ContentCard>
+            </article>
+          </div>
+        </section>
 
-            <ContentCard
-              title="Explore Time Circle"
-              emoji="⏱️"
-              headingLevel="h2"
-            >
-              <p className="text-base sm:text-lg mb-3 sm:mb-4 font-sans">
-                Looking for an algorithmic harmony and backing track generator? Meet{" "}
-                <strong>Time Circle</strong>, a high-performance tool built in Rust and WebAssembly for interactive chord progressions, procedural rhythm accompaniment, and AI agent integration.
+        {/* Companion Tools & Ecosystem Bento Grid */}
+        <section className="mt-20">
+          <div className="flex items-end justify-between mb-6">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-widest text-violet-400 mb-1.5">
+                Ecosystem
               </p>
-              <ul className="list-disc list-inside text-base sm:text-lg space-y-1 sm:space-y-2 font-sans mb-4">
-                <li>
-                  17 curated harmonic presets across Blues, Pop &amp; Rock, and Soul &amp; R&amp;B.
-                </li>
-                <li>
-                  Radial clockwork wheel with multi-chord bar subdivision and dynamic harmonic mutation.
-                </li>
-                <li>
-                  Multi-track rhythm section (chords, bass, drums) with zero-dependency procedural SoundFont audio and MIDI export.
-                </li>
-                <li>
-                  <Link
-                    href="/mcps"
-                    className="text-blue-700 dark:text-blue-400 underline"
-                  >
-                    Model Context Protocol (MCP)
-                  </Link>{" "}
-                  integration for AI agents to compose, audition, and arrange music.
-                </li>
+              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+                Companion tools &amp; AI integrations
+              </h2>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {/* Time Circle */}
+            <article className="flex flex-col rounded-2xl bg-[#0d1118]/90 border border-white/[0.08] p-7 hover:border-cyan-400/30 transition-all group">
+              <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500/15 to-blue-500/15 border border-white/[0.1] text-cyan-300 mb-5">
+                <ClockIcon className="w-5 h-5" />
+              </div>
+              <h3 className="text-lg font-semibold text-white mb-2">
+                Time Circle
+              </h3>
+              <p className="text-sm text-slate-400 mb-4 leading-relaxed">
+                Algorithmic harmony and backing track generator built in Rust
+                and WebAssembly with procedural SoundFont audio and MIDI export.
+              </p>
+              <ul className="space-y-1.5 text-sm text-slate-300 list-disc list-inside marker:text-cyan-400/60 mb-6 flex-1">
+                <li>17 presets across Blues, Pop/Rock, and Soul/R&amp;B.</li>
+                <li>Radial clockwork wheel with dynamic harmonic mutation.</li>
+                <li>Multi-track rhythm section (chords, bass, drums).</li>
               </ul>
-              <div className="flex flex-wrap gap-4 pt-2 font-sans">
+              <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-white/[0.06] text-sm font-medium">
                 <Link
                   href="/time-circle"
-                  className="text-blue-700 dark:text-blue-400 underline font-semibold text-base sm:text-lg"
+                  className="inline-flex items-center gap-1 text-cyan-400 hover:text-cyan-300 transition-colors"
                 >
-                  Learn More →
+                  Learn More <ArrowRightIcon className="w-3.5 h-3.5" />
                 </Link>
                 <a
                   href="https://time-circle.gridbeat.wiki/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-700 dark:text-blue-400 underline font-semibold text-base sm:text-lg"
+                  className="inline-flex items-center gap-1 text-slate-400 hover:text-white transition-colors"
                 >
-                  Open Live App ↗
+                  Live App <ArrowTopRightOnSquareIcon className="w-3.5 h-3.5" />
                 </a>
               </div>
-            </ContentCard>
+            </article>
 
-            <ContentCard
-              title="Explore Pento Beat"
-              emoji="🖐️"
-              headingLevel="h2"
-            >
-              <p className="text-base sm:text-lg mb-3 sm:mb-4 font-sans">
-                Train your rhythmic pocket and internalize pentatonic scales through real-time computer vision with{" "}
-                <strong>Pento Beat</strong>. Hold up 1 to 5 fingers in front of your webcam to conduct quantized piano riffs over a dynamic 4-on-the-floor beat without touching an instrument.
+            {/* Pento Beat */}
+            <article className="flex flex-col rounded-2xl bg-[#0d1118]/90 border border-white/[0.08] p-7 hover:border-blue-400/30 transition-all group">
+              <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500/15 to-violet-500/15 border border-white/[0.1] text-blue-300 mb-5">
+                <HandRaisedIcon className="w-5 h-5" />
+              </div>
+              <h3 className="text-lg font-semibold text-white mb-2">
+                Pento Beat
+              </h3>
+              <p className="text-sm text-slate-400 mb-4 leading-relaxed">
+                Train your rhythmic pocket and internalize pentatonic scales
+                using webcam hand tracking powered by MediaPipe and Tone.js.
               </p>
-              <ul className="list-disc list-inside text-base sm:text-lg space-y-1 sm:space-y-2 font-sans mb-4">
-                <li>
-                  Multimodal hand tracking powered by MediaPipe computer vision running 100% in-browser.
-                </li>
-                <li>
-                  Zero-sample procedural Tone.js synthesizer with Major, Minor, and Egyptian Pentatonic voicings.
-                </li>
-                <li>
-                  Gamified timing evaluator with millisecond accuracy scoring, streak counters, and adaptive BPM thresholds.
-                </li>
-                <li>
-                  Dual input support with seamless keyboard fallback (keys 1–5) for silent or camera-free practice.
-                </li>
+              <ul className="space-y-1.5 text-sm text-slate-300 list-disc list-inside marker:text-blue-400/60 mb-6 flex-1">
+                <li>100% in-browser hand landmark computer vision.</li>
+                <li>Major, Minor, and Egyptian Pentatonic voicings.</li>
+                <li>Millisecond timing evaluator + keyboard fallback.</li>
               </ul>
-              <div className="flex flex-wrap gap-4 pt-2 font-sans">
+              <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-white/[0.06] text-sm font-medium">
                 <Link
                   href="/pento-beat"
-                  className="text-blue-700 dark:text-blue-400 underline font-semibold text-base sm:text-lg"
+                  className="inline-flex items-center gap-1 text-cyan-400 hover:text-cyan-300 transition-colors"
                 >
-                  Learn More →
+                  Learn More <ArrowRightIcon className="w-3.5 h-3.5" />
                 </Link>
                 <a
                   href="https://pentobeat.gridbeat.wiki/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-700 dark:text-blue-400 underline font-semibold text-base sm:text-lg"
+                  className="inline-flex items-center gap-1 text-slate-400 hover:text-white transition-colors"
                 >
-                  Open Live App ↗
+                  Live App <ArrowTopRightOnSquareIcon className="w-3.5 h-3.5" />
                 </a>
                 <a
                   href="https://github.com/delta-orchid/pento-beat"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-700 dark:text-blue-400 underline font-semibold text-base sm:text-lg"
+                  className="inline-flex items-center gap-1 text-slate-400 hover:text-white transition-colors"
                 >
-                  pento-beat GitHub ↗
+                  GitHub <ArrowTopRightOnSquareIcon className="w-3.5 h-3.5" />
                 </a>
               </div>
-            </ContentCard>
+            </article>
 
-            <ContentCard
-              title="AI & Music MCPs"
-              emoji="🤖"
-              headingLevel="h2"
-            >
-              <p className="text-base sm:text-lg mb-3 sm:mb-4 font-sans">
-                Connect AI coding assistants and LLMs (such as Claude Desktop, Cursor, Antigravity, and Windsurf) directly to deterministic music theory, hardware controller mappings, and generative rhythm engines via the <strong>Model Context Protocol (MCP)</strong>.
+            {/* AI & Music MCPs */}
+            <article className="flex flex-col rounded-2xl bg-[#0d1118]/90 border border-white/[0.08] p-7 hover:border-violet-400/30 transition-all group">
+              <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500/15 to-cyan-500/15 border border-white/[0.1] text-violet-300 mb-5">
+                <CpuChipIcon className="w-5 h-5" />
+              </div>
+              <h3 className="text-lg font-semibold text-white mb-2">
+                AI &amp; Music MCPs
+              </h3>
+              <p className="text-sm text-slate-400 mb-4 leading-relaxed">
+                Connect Claude, Cursor, Antigravity, and Windsurf directly to
+                deterministic chord math and generative rhythm engines via MCP.
               </p>
-              <ul className="list-disc list-inside text-base sm:text-lg space-y-1 sm:space-y-2 font-sans mb-4">
-                <li>
-                  <strong>GridBeat MCP:</strong> Query precise chord shapes, note intervals, and finger matrices across Launchpad, Ableton Push, Guitar, Ukulele, and Piano, and render publication-quality vector PDF chord sheets.
-                </li>
-                <li>
-                  <strong>Time Circle MCP:</strong> 15 tools for algorithmic chord progressions, harmonic mutation (spice), virtual rhythm accompaniment (comping, bass, drums), and multi-track MIDI export.
-                </li>
-                <li>
-                  <strong>Deterministic &amp; Real-Time:</strong> Eliminates model hallucinations with exact chord math, live WebSocket visual synchronization, and headless automation.
-                </li>
+              <ul className="space-y-1.5 text-sm text-slate-300 list-disc list-inside marker:text-violet-400/60 mb-6 flex-1">
+                <li>GridBeat MCP: exact chord shapes &amp; PDF sheets.</li>
+                <li>Time Circle MCP: 15 harmony &amp; MIDI export tools.</li>
+                <li>Zero-hallucination music theory with live sync.</li>
               </ul>
-              <div className="flex flex-wrap gap-4 pt-2 font-sans">
+              <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-white/[0.06] text-sm font-medium">
                 <Link
                   href="/mcps"
-                  className="text-blue-700 dark:text-blue-400 underline font-semibold text-base sm:text-lg"
+                  className="inline-flex items-center gap-1 text-cyan-400 hover:text-cyan-300 transition-colors"
                 >
-                  Explore Music MCPs →
+                  Explore MCPs <ArrowRightIcon className="w-3.5 h-3.5" />
                 </Link>
                 <a
                   href="https://github.com/delta-orchid/gridbeat-mcp"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-700 dark:text-blue-400 underline font-semibold text-base sm:text-lg"
+                  className="inline-flex items-center gap-1 text-slate-400 hover:text-white transition-colors"
                 >
-                  gridbeat-mcp GitHub ↗
+                  gridbeat-mcp{" "}
+                  <ArrowTopRightOnSquareIcon className="w-3.5 h-3.5" />
                 </a>
                 <a
                   href="https://github.com/delta-orchid/time-circle-mcp"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-700 dark:text-blue-400 underline font-semibold text-base sm:text-lg"
+                  className="inline-flex items-center gap-1 text-slate-400 hover:text-white transition-colors"
                 >
-                  time-circle-mcp GitHub ↗
+                  time-circle-mcp{" "}
+                  <ArrowTopRightOnSquareIcon className="w-3.5 h-3.5" />
                 </a>
               </div>
-            </ContentCard>
+            </article>
           </div>
-        </div>
+        </section>
       </div>
     </div>
   );
