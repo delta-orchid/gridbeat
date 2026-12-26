@@ -4,7 +4,6 @@ import Link from "next/link";
 import {
   ArrowRightIcon,
   ArrowTopRightOnSquareIcon,
-  ClockIcon,
   CodeBracketIcon,
   Squares2X2Icon,
 } from "@heroicons/react/24/outline";
@@ -58,13 +57,6 @@ export default function LoopBroPage() {
               <span>Get Loop Bro Free on GitHub</span>
               <ArrowTopRightOnSquareIcon className="w-4 h-4" />
             </a>
-            <Link
-              href="/time-circle"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-slate-200 hover:text-white text-sm font-medium transition-colors"
-            >
-              <span>Explore Time Circle</span>
-              <ArrowRightIcon className="w-4 h-4" />
-            </Link>
           </div>
         </header>
 
@@ -289,24 +281,6 @@ export default function LoopBroPage() {
                 </div>
                 <ArrowTopRightOnSquareIcon className="w-4 h-4 text-slate-500 group-hover:text-cyan-400 shrink-0 transition-colors" />
               </a>
-
-              <Link
-                href="/time-circle"
-                className="group flex items-center justify-between gap-4 py-4 transition-colors hover:text-white"
-              >
-                <div className="flex items-center gap-4 min-w-0">
-                  <ClockIcon className="w-5 h-5 text-blue-400 shrink-0" />
-                  <div className="min-w-0">
-                    <p className="font-display font-semibold text-white group-hover:text-cyan-300 transition-colors">
-                      Explore Time Circle
-                    </p>
-                    <p className="text-sm text-slate-400 truncate">
-                      Instant browser backing band &amp; visual chord wheel
-                    </p>
-                  </div>
-                </div>
-                <ArrowRightIcon className="w-4 h-4 text-slate-500 group-hover:text-cyan-400 shrink-0 transition-colors" />
-              </Link>
 
               <Link
                 href="/pento-beat"
