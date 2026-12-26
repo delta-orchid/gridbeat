@@ -96,7 +96,7 @@ export default function AboutPage() {
               </Link>{" "}
               for interactive harmony, and deterministic{" "}
               <Link
-                href="/mcps"
+                href="/ai"
                 className="text-cyan-400 hover:text-cyan-300 underline decoration-cyan-400/30 underline-offset-4 transition-colors font-medium"
               >
                 Music MCPs
@@ -127,7 +127,7 @@ export default function AboutPage() {
                 <ArrowRightIcon className="w-3.5 h-3.5" />
               </Link>
               <Link
-                href="/mcps"
+                href="/ai"
                 className="inline-flex items-center gap-1.5 text-cyan-400 hover:text-cyan-300 font-medium transition-colors"
               >
                 <span>Music MCPs</span>

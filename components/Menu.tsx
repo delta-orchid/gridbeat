@@ -57,7 +57,7 @@ const CONSTANTS = {
     },
   ],
   DIRECT_LINKS: [
-    { href: "/mcps", label: "AI Tools" },
+    { href: "/ai", label: "AI Tools" },
     { href: "/about", label: "About" },
   ],
 } as const;
