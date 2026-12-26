@@ -1,7 +1,42 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useMemo,
+  useSyncExternalStore,
+} from "react";
 import { Preferences, PreferencesContextType } from "@/types";
+
+const STORAGE_KEY = "gridbeat-preferences";
+const preferenceListeners = new Set<() => void>();
+
+function subscribeToPreferences(onStoreChange: () => void) {
+  preferenceListeners.add(onStoreChange);
+  const handleStorage = (event: StorageEvent) => {
+    if (event.key === STORAGE_KEY) {
+      onStoreChange();
+    }
+  };
+  window.addEventListener("storage", handleStorage);
+  return () => {
+    preferenceListeners.delete(onStoreChange);
+    window.removeEventListener("storage", handleStorage);
+  };
+}
+
+function getPreferencesSnapshot(): string | null {
+  try {
+    return localStorage.getItem(STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function getPreferencesServerSnapshot(): string | null {
+  return null;
+}
 
 export const defaultPreferences: Preferences = {
   gridWidth: 8,
@@ -41,34 +76,38 @@ export function PreferencesProvider({
 }: {
   children: React.ReactNode;
 }) {
-  const [preferences, setPreferences] =
-    useState<Preferences>(defaultPreferences);
+  const storedPreferences = useSyncExternalStore(
+    subscribeToPreferences,
+    getPreferencesSnapshot,
+    getPreferencesServerSnapshot,
+  );
 
-  useEffect(() => {
+  const preferences = useMemo<Preferences>(() => {
+    if (!storedPreferences) {
+      return defaultPreferences;
+    }
     try {
-      const storedPreferences = localStorage.getItem("gridbeat-preferences");
-      if (storedPreferences) {
-        const parsedPreferences = JSON.parse(storedPreferences);
-        setPreferences(migratePreferences(parsedPreferences));
-      }
+      const parsedPreferences = JSON.parse(storedPreferences);
+      return migratePreferences(parsedPreferences);
     } catch (error) {
       console.error("Failed to parse stored preferences:", error);
       // Fallback to default preferences if there's an error
-      setPreferences(defaultPreferences);
+      return defaultPreferences;
     }
-  }, []);
+  }, [storedPreferences]);
 
-  const updatePreferences = (newPreferences: Partial<Preferences>) => {
-    setPreferences((prev) => {
-      const updated = { ...prev, ...newPreferences };
+  const updatePreferences = useCallback(
+    (newPreferences: Partial<Preferences>) => {
+      const updated = { ...preferences, ...newPreferences };
       try {
-        localStorage.setItem("gridbeat-preferences", JSON.stringify(updated));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+        preferenceListeners.forEach((listener) => listener());
       } catch (error) {
         console.error("Failed to save preferences:", error);
       }
-      return updated;
-    });
-  };
+    },
+    [preferences],
+  );
 
   return (
     <PreferencesContext.Provider value={{ preferences, updatePreferences }}>

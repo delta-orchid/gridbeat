@@ -121,7 +121,9 @@ describe("Novation Launchpad - Differential Parity with `main`", () => {
 
   it("default fallback width must match main's default (width 8)", () => {
     const expectedGrid = buildMainBranchGrid(999);
-    const actualGrid = buildLaunchpadGrid(999 as any);
+    const actualGrid = buildLaunchpadGrid(
+      999 as Parameters<typeof buildLaunchpadGrid>[0],
+    );
 
     for (let row = 0; row < 8; row++) {
       for (let col = 0; col < 8; col++) {
