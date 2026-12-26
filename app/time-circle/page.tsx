@@ -21,7 +21,7 @@ export default function TimeCirclePage() {
               headingLevel="h1"
             >
               <p className="text-base sm:text-lg mb-3 sm:mb-4 font-sans">
-                Part of GridBeat&apos;s <strong>Trainers</strong> suite, <strong>Time Circle</strong> is a high-performance music theory exploration engine and dynamic backing track synthesizer engineered in pure Rust and running smoothly in modern browsers via WebAssembly (Wasm).
+                Part of GridBeat&apos;s <strong>Tools</strong> suite, <strong>Time Circle</strong> is a high-performance music theory exploration engine and dynamic backing track synthesizer engineered in pure Rust and running smoothly in modern browsers via WebAssembly (Wasm).
               </p>
               <p className="text-base sm:text-lg mb-3 sm:mb-4 font-sans">
                 Designed to make harmony intuitive and visceral, it unifies circular progression visualization, algorithmic sound synthesis, multi-track accompaniment arranging, and AI agent interoperability through the Model Context Protocol (MCP).
