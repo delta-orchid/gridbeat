@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Geist, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { PreferencesProvider } from "@/contexts/PreferencesContext";
 import { Menu } from "@/components/Menu";
@@ -68,11 +69,32 @@ export default function RootLayout({
       lang="en"
       className={`dark ${spaceGrotesk.variable} ${geistSans.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-[var(--background)] text-[var(--foreground)] font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
+      <body className="flex flex-col min-h-screen bg-[var(--background)] text-[var(--foreground)] font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
         <PreferencesProvider>
           <Menu />
-          <main className="pt-16 hidden md:block">{children}</main>
+          <main className="flex-1 pt-16 hidden md:block">{children}</main>
         </PreferencesProvider>
+        <footer className="hidden md:block border-t border-white/[0.08] py-6 px-6 text-xs text-slate-500">
+          <div className="mx-auto max-w-5xl flex items-center justify-between gap-4">
+            <p>
+              © 2027{" "}
+              <a
+                href="https://www.macron1.io/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-cyan-400 transition-colors"
+              >
+                Leonid Medovyy
+              </a>
+            </p>
+            <Link
+              href="/about"
+              className="hover:text-cyan-400 transition-colors"
+            >
+              About
+            </Link>
+          </div>
+        </footer>
         <Analytics />
       </body>
     </html>
