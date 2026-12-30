@@ -40,7 +40,16 @@ const PRACTICE_ITEMS = [
   },
 ] as const;
 
-const TOOL_ITEMS = [
+interface ToolItem {
+  href: string;
+  title: string;
+  badge: string;
+  description: string;
+  externalHref?: string;
+  externalLabel?: string;
+}
+
+const TOOL_ITEMS: readonly ToolItem[] = [
   {
     href: "/time-circle",
     title: "Time Circle",
@@ -68,7 +77,14 @@ const TOOL_ITEMS = [
     externalHref: "https://github.com/delta-orchid/loop-bro",
     externalLabel: "GitHub",
   },
-] as const;
+  {
+    href: "/groovebox",
+    title: "Groovebox",
+    badge: "Max for Live · Push",
+    description:
+      "Four Max for Live tools (DrumBud, Pattern King, SuperArp, and MasterDJFX) built for real-time freestyle jamming on Ableton Push.",
+  },
+];
 
 const AI_ITEMS = [
   {
@@ -224,15 +240,17 @@ export default function Home() {
                       <span>Overview</span>
                       <ArrowRightIcon className="w-3.5 h-3.5" />
                     </Link>
-                    <a
-                      href={tool.externalHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-slate-400 hover:text-white transition-colors"
-                    >
-                      <span>{tool.externalLabel}</span>
-                      <ArrowTopRightOnSquareIcon className="w-3.5 h-3.5" />
-                    </a>
+                    {tool.externalHref && tool.externalLabel && (
+                      <a
+                        href={tool.externalHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-slate-400 hover:text-white transition-colors"
+                      >
+                        <span>{tool.externalLabel}</span>
+                        <ArrowTopRightOnSquareIcon className="w-3.5 h-3.5" />
+                      </a>
+                    )}
                   </div>
                 </div>
               ))}
