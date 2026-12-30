@@ -10,7 +10,7 @@ import {
 } from "@heroicons/react/24/outline";
 
 export const metadata: Metadata = {
-  title: "Time Circle — Instant Browser Backing Band & Chord Wheel | GridBeat",
+  title: "Time Circle: Instant Browser Backing Band & Chord Wheel | GridBeat",
   description:
     "Open a tab and start jamming. Time Circle is a free, zero-download browser chord wheel and backing track generator with instant piano, bass, drums, and multi-track MIDI export.",
   alternates: {
@@ -43,7 +43,7 @@ export default function TimeCirclePage() {
             <strong className="text-white font-semibold">Time Circle</strong> is
             an interactive chord wheel and groove generator that plays piano,
             bass, and drums straight from your browser. No downloads, no
-            installers, no sign-up—just pick a groove, hit play, and hear
+            installers, and no sign-up. Just pick a groove, hit play, and hear
             harmony come alive in seconds.
           </p>
 
@@ -88,7 +88,7 @@ export default function TimeCirclePage() {
             />
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] bg-slate-950/80 px-5 py-3 text-xs sm:text-sm text-slate-300">
               <span>
-                Click to launch Time Circle live — runs 100% in your browser, no
+                Click to launch Time Circle live. It runs 100% in your browser with no
                 download required.
               </span>
               <span className="inline-flex items-center gap-1.5 text-cyan-400 font-medium group-hover:text-cyan-300 transition-colors">
@@ -116,7 +116,7 @@ export default function TimeCirclePage() {
               audio drivers, or spin up a full DAW before you play a single
               note.{" "}
               <strong className="text-white font-semibold">Time Circle</strong>{" "}
-              skips all of that—it runs directly in your browser via WebAssembly
+              skips all of that. It runs directly in your browser via WebAssembly
               with a built-in procedural SoundFont engine (
               <code className="text-sm bg-white/[0.06] border border-white/[0.08] text-cyan-200 px-1.5 py-0.5 rounded">
                 .sf2
@@ -181,7 +181,7 @@ export default function TimeCirclePage() {
                   Dial In Spice &amp; Turnarounds:
                 </strong>{" "}
                 Turn up the Spice slider and hit Mutate to inject secondary
-                dominants, tritone substitutions, and altered tensions—or toggle
+                dominants, tritone substitutions, and altered tensions, or toggle
                 authentic 2-bar turnarounds to keep the loop fresh.
               </li>
               <li>
@@ -265,7 +265,7 @@ export default function TimeCirclePage() {
 
           <div className="md:col-span-8 space-y-6 text-base sm:text-[17px] text-slate-300 leading-[1.75]">
             <p>
-              The browser edition is the fastest way to play—no download needed.
+              The browser edition is the fastest way to play, with no download needed.
               Everything is 100% open source under the MIT License, and if you
               ever want an offline studio tool, the exact same Rust engine also
               builds as a native 60 FPS desktop app for macOS, Linux, and
@@ -286,7 +286,7 @@ export default function TimeCirclePage() {
                       Launch Time Circle Live
                     </p>
                     <p className="text-sm text-slate-400 truncate">
-                      Instant browser web app — no download or sign-up required
+                      Instant browser web app, with no download or sign-up required
                     </p>
                   </div>
                 </div>

@@ -10,7 +10,7 @@ import {
 } from "@heroicons/react/24/outline";
 
 export const metadata: Metadata = {
-  title: "Pento Beat — Webcam Rhythm & Pentatonic Trainer | GridBeat",
+  title: "Pento Beat: Webcam Rhythm & Pentatonic Trainer | GridBeat",
   description:
     "Lock into the pocket with your webcam. Pento Beat is a free, zero-download browser rhythm and pentatonic trainer that turns 1–5 fingers into quantized piano riffs.",
   alternates: {
@@ -41,7 +41,7 @@ export default function PentoBeatPage() {
 
           <p className="text-base sm:text-lg text-slate-300 leading-[1.75] max-w-[60ch] mb-8">
             <strong className="text-white font-semibold">Pento Beat</strong>{" "}
-            runs 100% in your browser—no downloads, no instrument, no sign-up.
+            runs 100% in your browser, with no downloads, no instrument, and no sign-up.
             Hold up 1 to 5 fingers (or tap keys{" "}
             <code className="text-sm bg-white/[0.06] border border-white/[0.08] text-cyan-200 px-1.5 py-0.5 rounded font-mono">
               1
@@ -95,7 +95,7 @@ export default function PentoBeatPage() {
             />
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] bg-slate-950/80 px-5 py-3 text-xs sm:text-sm text-slate-300">
               <span>
-                Click to launch Pento Beat live — runs 100% in your browser, no
+                Click to launch Pento Beat live. It runs 100% in your browser with no
                 download required.
               </span>
               <span className="inline-flex items-center gap-1.5 text-cyan-400 font-medium group-hover:text-cyan-300 transition-colors">
@@ -125,7 +125,7 @@ export default function PentoBeatPage() {
               <strong className="text-white font-semibold">
                 MediaPipe hand landmark tracking
               </strong>{" "}
-              (running locally on your device via WebAssembly and WebGL—no video
+              (running locally on your device via WebAssembly and WebGL, so no video
               ever leaves your computer) with a zero-sample{" "}
               <strong className="text-white font-semibold">
                 Tone.js procedural audio engine
@@ -142,7 +142,7 @@ export default function PentoBeatPage() {
               <code className="text-sm bg-white/[0.06] border border-white/[0.08] text-cyan-200 px-1.5 py-0.5 rounded font-mono">
                 5
               </code>{" "}
-              or click the interactive pads directly—zero setup either way.
+              or click the interactive pads directly, with zero setup either way.
             </p>
 
             <div className="pt-2">
@@ -293,7 +293,7 @@ export default function PentoBeatPage() {
                       Launch Pento Beat Live
                     </p>
                     <p className="text-sm text-slate-400 truncate">
-                      Instant browser web app — no download or sign-up required
+                      Instant browser web app, with no download or sign-up required
                     </p>
                   </div>
                 </div>

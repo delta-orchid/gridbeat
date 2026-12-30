@@ -25,9 +25,9 @@
 
 Learning music shouldn't feel like decoding hieroglyphics. **GridBeat** is an open-source music learning and practice suite built around three pillars:
 
-1. **Master Theory** — Visual 12-note grid tools and **Time Circle** to see and hear how notes, intervals, and chord progressions work.
-2. **Daily Practice** — Multi-instrument **Chords**, **Scales**, **Favorites**, and **Pento Beat** (webcam hand-tracking rhythm trainer) to turn theory into muscle memory.
-3. **Learn Faster with AI** — Deterministic **Music MCPs** (`gridbeat-mcp` & `time-circle-mcp`) so AI assistants can generate accurate chord voicings, printable PDF practice sheets, and DAW-ready backing tracks without hallucinations.
+1. **Master Theory:** Visual 12-note grid tools and **Time Circle** to see and hear how notes, intervals, and chord progressions work.
+2. **Daily Practice:** Multi-instrument **Chords**, **Scales**, **Favorites**, and **Pento Beat** (webcam hand-tracking rhythm trainer) to turn theory into muscle memory.
+3. **Learn Faster with AI:** Deterministic **Music MCPs** (`gridbeat-mcp` & `time-circle-mcp`) so AI assistants can generate accurate chord voicings, printable PDF practice sheets, and DAW-ready backing tracks without hallucinations.
 
 ---
 

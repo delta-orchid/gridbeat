@@ -6,7 +6,7 @@ import {
 } from "@heroicons/react/24/outline";
 
 export const metadata: Metadata = {
-  title: "AI Music Tools & MCPs — Learn Faster with AI | GridBeat",
+  title: "AI Music Tools & MCPs: Learn Faster with AI | GridBeat",
   description:
     "Get better at music faster with AI. Connect Claude, Cursor, Antigravity, or Windsurf to GridBeat and Time Circle MCP servers for zero-hallucination chord shapes, printable PDF practice sheets, custom backing tracks, and MIDI export.",
   alternates: {
@@ -43,7 +43,7 @@ export default function AIPage() {
               GridBeat&apos;s Music MCPs
             </strong>{" "}
             connect Claude, Cursor, Antigravity, and Windsurf to deterministic
-            music theory engines—turning your AI into a reliable, hands-on
+            music theory engines, turning your AI into a reliable, hands-on
             practice partner.
           </p>
 
@@ -121,7 +121,7 @@ export default function AIPage() {
             <p>
               <strong className="text-white font-semibold">gridbeat-mcp</strong>{" "}
               connects Claude Desktop, Cursor, Antigravity, and Windsurf
-              directly to the GridBeat Chord Shapes engine—replacing guessed
+              directly to the GridBeat Chord Shapes engine, replacing guessed
               voicings with exact calculations and publication-ready vector PDF
               sheets.
             </p>
@@ -213,7 +213,7 @@ export default function AIPage() {
               >
                 Time Circle
               </Link>
-              —giving agents 15 specialized tools, 3 structured resources, and 3
+              , giving agents 15 specialized tools, 3 structured resources, and 3
               workflow prompts for chord progression composition, groove
               arranging, and multi-track MIDI export.
             </p>

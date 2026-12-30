@@ -22,7 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "GridBeat — Interactive Tools to Learn & Practice Music Faster",
+  title: "GridBeat: Interactive Tools to Learn & Practice Music Faster",
   description:
     "Learn music better and faster with GridBeat's open-source suite: practice chords, scales, and grid basics across every instrument, jam and loop with Time Circle, Pento Beat, and Loop Bro, and accelerate your progress with AI-powered Music MCPs.",
   icons: {
