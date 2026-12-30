@@ -55,6 +55,11 @@ const CONSTANTS = {
       label: "Loop Bro",
       subtitle: "Hands-free Ableton Live looper",
     },
+    {
+      href: "/groovebox",
+      label: "Groovebox",
+      subtitle: "Push-first Ableton groovebox suite",
+    },
   ],
   DIRECT_LINKS: [
     { href: "/ai", label: "AI Tools" },
