@@ -8,9 +8,9 @@ import {
 } from "@heroicons/react/24/outline";
 
 export const metadata: Metadata = {
-  title: "About Leonid Medovyy — Creator of GridBeat | GridBeat",
+  title: "About Leonid Medovyy, Creator of GridBeat | GridBeat",
   description:
-    "Meet Leonid Medovyy — software engineer, AI architect, author, and electronic music producer behind GridBeat, Ninja in Brazil, and Modern Applications of Ninjutsu.",
+    "Meet Leonid Medovyy, the software engineer, AI architect, author, and electronic music producer behind GridBeat, Ninja in Brazil, and Modern Applications of Ninjutsu.",
   alternates: {
     canonical: "https://www.gridbeat.wiki/about",
   },
@@ -86,7 +86,7 @@ export default function AboutPage() {
               Most music education gets stuck between dry, abstract theory and
               rote memorization. I created{" "}
               <strong className="text-white font-semibold">GridBeat</strong> to
-              bridge that gap—an open-source learning and practice suite uniting
+              bridge that gap with an open-source learning and practice suite uniting
               visual grid tools,{" "}
               <Link
                 href="/time-circle"
@@ -106,7 +106,7 @@ export default function AboutPage() {
             <p>
               I also engineered the official GridBeat and Time Circle Model
               Context Protocol (MCP) servers so AI coding assistants can stop
-              hallucinating frets and fingerings—giving them deterministic chord
+              hallucinating frets and fingerings, giving them deterministic chord
               calculations, printable vector PDF sheets, and DAW-ready MIDI
               exports out of the box.
             </p>
@@ -148,7 +148,7 @@ export default function AboutPage() {
 
           <div className="md:col-span-8 space-y-5 text-base sm:text-[17px] text-slate-300 leading-[1.75]">
             <p>
-              High-performance engineering isn&apos;t just about code—it&apos;s
+              High-performance engineering isn&apos;t just about code. It&apos;s
               about sustainable energy, physical discipline, and creative
               momentum.{" "}
               <a
@@ -164,7 +164,7 @@ export default function AboutPage() {
             </p>
             <p>
               It brings technical craft, physical training, martial discipline,
-              and artistic output into structured daily practice loops—helping
+              and artistic output into structured daily practice loops, helping
               builders track multi-disciplinary skills, ship personal projects,
               and stay sharp without burning out.
             </p>
@@ -203,8 +203,8 @@ export default function AboutPage() {
               >
                 Modern Applications of Ninjutsu
               </a>
-              , I adapt traditional ninja principles—adaptability, resilience,
-              strategic patience, and self-reliance—into a practical playbook
+              , I adapt traditional ninja principles (adaptability, resilience,
+              strategic patience, and self-reliance) into a practical playbook
               for modern life and career mastery.
             </p>
             <p>
@@ -216,7 +216,7 @@ export default function AboutPage() {
               mystical gift. It lays out why isomorphic grid controllers and
               electronic production are the fastest on-ramp to real harmony, a
               30-day daily practice loop, and one simple rule of progress: never
-              end a session without saving a concrete artifact—an 8-bar loop, a
+              end a session without saving a concrete artifact: an 8-bar loop, a
               clean progression take, or a finished section.
             </p>
 

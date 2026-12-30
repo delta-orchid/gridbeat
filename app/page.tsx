@@ -124,7 +124,7 @@ export default function Home() {
           </h1>
 
           <p className="text-base sm:text-lg text-slate-300 leading-[1.75] max-w-[60ch] mx-auto mb-9">
-            Open-source tools built to make you a better musician—practice
+            Open-source tools built to make you a better musician. Practice
             chords, scales, and grid basics across every instrument, jam and
             loop with Time Circle, Pento Beat, and Loop Bro, and accelerate your
             progress with AI-powered Music MCPs.
@@ -171,7 +171,7 @@ export default function Home() {
               <strong className="text-white font-semibold">
                 Novation Launchpad, Ableton Push, Piano, Guitar, and Ukulele
               </strong>
-              —with instant Web Audio playback in your browser.
+              , with instant Web Audio playback in your browser.
             </p>
 
             <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
@@ -208,7 +208,7 @@ export default function Home() {
           <div className="md:col-span-8 space-y-6 text-base sm:text-[17px] text-slate-300 leading-[1.75]">
             <p>
               Free, open-source apps built to turn practice sessions into real
-              music—whether you&apos;re jamming in a browser tab or looping
+              music, whether you&apos;re jamming in a browser tab or looping
               hands-free in Ableton Live.
             </p>
 
@@ -270,7 +270,7 @@ export default function Home() {
           <div className="md:col-span-8 space-y-6 text-base sm:text-[17px] text-slate-300 leading-[1.75]">
             <p>
               Connect Claude, Cursor, Antigravity, or Windsurf to deterministic
-              Model Context Protocol servers—eliminating hallucinated frets and
+              Model Context Protocol servers, eliminating hallucinated frets and
               turning AI into a hands-on practice partner.
             </p>
 

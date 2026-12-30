@@ -9,7 +9,7 @@ import {
 } from "@heroicons/react/24/outline";
 
 export const metadata: Metadata = {
-  title: "Loop Bro — Hands-Free Auto-Triggered Audio Looper | GridBeat",
+  title: "Loop Bro: Hands-Free Auto-Triggered Audio Looper | GridBeat",
   description:
     "Stop tap-dancing, start playing. Loop Bro is a free, hands-free, auto-triggered VST3/AU/Standalone audio looper built for Ableton Live and Push 3.",
   alternates: {
