@@ -84,6 +84,24 @@ const TOOL_ITEMS: readonly ToolItem[] = [
     description:
       "Four Max for Live tools (DrumBud, Pattern King, SuperArp, and MasterDJFX) built for real-time freestyle jamming on Ableton Push.",
   },
+  {
+    href: "/scratch-tools",
+    title: "Scratch Tools",
+    badge: "Max for Live",
+    description:
+      "Lightweight, low-latency 1-shot scratch instrument with 4 MIDI-mappable slices and instant choke groups.",
+    externalHref: "https://github.com/delta-orchid/scratch-tools",
+    externalLabel: "GitHub",
+  },
+  {
+    href: "/groover",
+    title: "Groover",
+    badge: "macOS / Linux / Windows",
+    description:
+      "Native Rust Auto DJ mixer with automatic BPM detection, 15 DSP transitions, and background MP3 export.",
+    externalHref: "https://github.com/delta-orchid/groover",
+    externalLabel: "GitHub",
+  },
 ];
 
 const AI_ITEMS = [

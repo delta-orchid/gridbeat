@@ -60,6 +60,16 @@ const CONSTANTS = {
       label: "Groovebox",
       subtitle: "Push-first Ableton groovebox suite",
     },
+    {
+      href: "/scratch-tools",
+      label: "Scratch Tools",
+      subtitle: "1-shot Max for Live scratch instrument",
+    },
+    {
+      href: "/groover",
+      label: "Groover",
+      subtitle: "Native Rust Auto DJ mixer",
+    },
   ],
   DIRECT_LINKS: [
     { href: "/ai", label: "AI Tools" },
